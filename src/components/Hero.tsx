@@ -6,7 +6,7 @@ import { formatPercent, formatPKR } from "@/utils/formatCurrency";
 import type { AppState } from "@/utils/appState";
 
 /** The one number that matters. Mint = money you keep, coral = money you lose. Same height empty or full, so nothing jumps. */
-export default function Hero({ s }: { s: AppState }) {
+export default function Hero({ s, onSample }: { s: AppState; onSample?: () => void }) {
   const r = calcSalaryTrap(s.monthlySalary, s.sideIncome, s.adj);
   const loss = calcNonFilerLoss(s.nonFiler);
   const yearly = s.period === "year";
@@ -51,7 +51,14 @@ export default function Hero({ s }: { s: AppState }) {
               after {formatPKR(per(r.tax))} tax <span className="text-hero-muted">({formatPercent(taxPct / 100)} of your income)</span>
             </p>
           ) : (
-            <p className="mt-4 max-w-sm text-lg text-hero-muted">Enter your monthly salary, or pick a sample, to see what you really keep.</p>
+            <>
+              <p className="mt-4 max-w-sm text-lg text-hero-muted">Enter your monthly salary to see what you really keep.</p>
+              {onSample && (
+                <button type="button" onClick={onSample} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-lime px-5 text-base font-bold text-[#04472b] transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] hover:scale-[1.03] active:scale-95">
+                  See a real example
+                </button>
+              )}
+            </>
           )}
           {r.adjustmentSaving > 0 && (
             <p className="num mt-2 text-sm font-semibold text-lime">
@@ -59,7 +66,7 @@ export default function Hero({ s }: { s: AppState }) {
             </p>
           )}
         </div>
-        <figure className="relative shrink-0" aria-label={hasIncome ? `You keep ${formatPercent(1 - taxPct / 100)} of your income, ${formatPercent(taxPct / 100)} goes to tax` : "Income split"}>
+        <figure className={`relative shrink-0 ${hasIncome ? "" : "hidden sm:block"}`} aria-label={hasIncome ? `You keep ${formatPercent(1 - taxPct / 100)} of your income, ${formatPercent(taxPct / 100)} goes to tax` : "Income split"}>
           <svg viewBox="0 0 120 120" className="size-32 -rotate-90 sm:size-40" aria-hidden>
             <circle cx="60" cy="60" r={R} fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="11" />
             {hasIncome && <circle cx="60" cy="60" r={R} fill="none" stroke="var(--lime)" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${Math.max(C - taxLen - GAP, 0)} ${C}`} strokeDashoffset={-(taxLen + GAP / 2)} className="transition-[stroke-dasharray,stroke-dashoffset] duration-700 ease-out" />}

@@ -74,7 +74,7 @@ export default function Home() {
 
       <div className="mt-3"><DataFlowCard /></div>
 
-      <div className="mt-3"><Hero s={s} /></div>
+      <div className="mt-3"><Hero s={s} onSample={() => loadSample("sideIncome")} /></div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[372px_minmax(0,1fr)] lg:items-start">
         <aside className="no-print space-y-2 lg:sticky lg:top-5">
@@ -83,7 +83,7 @@ export default function Home() {
         </aside>
 
         <main className="min-w-0 space-y-5">
-          <div role="tablist" aria-label="Calculators" className="no-print fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-black/10 bg-surface/80 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:static lg:flex lg:flex-wrap lg:gap-1.5 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <div role="tablist" aria-label="Calculators" className="no-print fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-surface/95 px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_rgba(13,26,19,0.06)] backdrop-blur-xl lg:static lg:flex lg:flex-nowrap lg:gap-1.5 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             {TABS.map(({ id, label, short, Icon }) => {
               const on = s.tab === id;
               return (
@@ -91,7 +91,7 @@ export default function Home() {
                   className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] active:scale-95 lg:min-h-12 lg:flex-row lg:gap-1.5 lg:rounded-full lg:px-3.5 lg:text-[13px] lg:font-bold ${on ? "text-brand lg:bg-brand lg:text-brand-ink" : "text-muted lg:bg-surface lg:text-ink lg:hover:bg-raised"}`}>
                   <Icon size={22} aria-hidden className="lg:size-[18px]" />
                   <span className="lg:hidden">{short}</span>
-                  <span className="hidden lg:inline">{label}</span>
+                  <span className="hidden 2xl:inline">{label}</span><span className="hidden lg:inline 2xl:hidden">{short}</span>
                 </button>
               );
             })}

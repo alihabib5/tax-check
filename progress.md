@@ -148,3 +148,8 @@ Status 2026-12-16: documentation only; no source code in `src/` yet. Build windo
 - [x] Balochistan 15% (new, was blank): Second Schedule Part B of the 2015 Act; the 2026 brief lists only reduced-rate changes. Less certain: the Act copy is the 2015 text.
 - [ ] Islamabad 15%: from secondary sources; the Finance Act 2026 text does not amend the ICT services Ordinance, but the Ordinance itself was not read.
 - [ ] Not modelled: reduced rates for specific services (IT, accountants, restaurants), registration thresholds. The app now says so and shows each province's source.
+
+## Where things stand (2026-12-17)
+- Built and committed on `main` (latest `1981c2d`): emerald Pakistani redesign, logo, About section, privacy strip, dropdown cards, verified sales-tax rates. 33 checks pass; tsc and build clean.
+- Done since the redesign: Lighthouse (desktop 100s, mobile 100/100/100, performance 85-99), WebKit and PNG check. The older "not re-run" notes above are now cleared.
+- Open before launch: real Safari or iPhone test; Vercel deploy (needs the team's login); set `FEEDBACK_EMAIL` (never the private team email); reduced sales-tax rates and registration limits; Islamabad law text; tab arrow-key navigation; regenerate DESIGN.md for the logo, privacy strip and dropdown cards.

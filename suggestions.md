@@ -45,4 +45,4 @@ Suggested order: 4 and 5 together (a small freelancer toolkit), then 2.
 ## Built (Round 5)
 
 - **Built:** Profit on savings, invoice helper, foreign remittance, provincial sales tax rate, expense tracker (`src/components/MoneyTools.tsx`).
-- Open check: provincial sales tax rates and thresholds are from secondary sources; confirm against PRA, SRB, KPRA and BRA notices before launch.
+- Standard rates rechecked 2026-12-17 (see `report.md`). Still open: reduced rates for specific services (IT, accountants), registration thresholds, and reading the Islamabad services law itself.
