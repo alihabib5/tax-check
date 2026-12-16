@@ -95,8 +95,8 @@ export function FreelanceTools({ s }: { s: AppState }) {
               </>
             )}
             <p className="mt-2 text-xs text-muted">
-              Each province sets its own rule on who must register, and some services have lower rates or exemptions. We could not verify those, so ask the {prov.authority} before you register or skip it.
-              Rates were checked against secondary sources, not the provincial notices.
+              This is the standard rate. Each province sets its own rule on who must register, and some services, such as IT or accounting, have lower rates or exemptions. We did not model those, so ask the {prov.authority} before you register or skip it.
+              <span className="mt-1 block">{prov.source}</span>
             </p>
           </div>
         </div>

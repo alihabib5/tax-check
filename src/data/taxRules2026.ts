@@ -94,13 +94,20 @@ export const NON_FILER_MULTIPLIER = 2; // Tenth Schedule r.1: rate increased by 
 
 export const REMITTANCE_LIMIT_2026 = 5_000_000; // s.111(4)
 
-// shortcut: rates from secondary sources and Balochistan unconfirmed; replace with PRA, SRB, KPRA and BRA notifications before launch
-export const SERVICES_SALES_TAX_2026: { id: string; label: string; rate: number | null; authority: string }[] = [
-  { id: "punjab", label: "Punjab", rate: 0.16, authority: "Punjab Revenue Authority" },
-  { id: "sindh", label: "Sindh", rate: 0.15, authority: "Sindh Revenue Board" },
-  { id: "kp", label: "Khyber Pakhtunkhwa", rate: 0.15, authority: "KP Revenue Authority" },
-  { id: "balochistan", label: "Balochistan", rate: null, authority: "Balochistan Revenue Authority" },
-  { id: "ict", label: "Islamabad", rate: 0.15, authority: "FBR (Islamabad Capital Territory)" },
+// Standard (general) rate of provincial sales tax on services, checked 17 Dec 2026:
+// - Punjab 16%: KPMG "A Brief of Provincial Tax Laws 2026" (Punjab Finance Act 2026): "the standard tax rate of 16% will continue".
+// - Sindh 15%: same brief (Sindh Finance Act 2026): removed some 8% concessions so "Sindh sales tax @ 15%" applies.
+// - KP 15%: KP Sales Tax on Services Act 2022, s.9(1) proviso (kpra.gov.pk copy, updated 2024); the 2026 brief reports no change to it.
+// - Balochistan 15%: Second Schedule Part B of the 2015 Act (telecom 19.5%); the 2026 brief lists only reduced-rate changes (food services 4%, and so on).
+// - Islamabad 15%: ICT (Tax on Services) Ordinance via secondary sources (PwC, press); the Finance Act 2026 text does not amend that Ordinance.
+// Reduced rates for specific services (IT, accountants, restaurants and more) and registration limits are NOT modelled.
+// shortcut: Balochistan and Islamabad rest on older or secondary text; confirm with BRA and FBR notices before relying on them.
+export const SERVICES_SALES_TAX_2026: { id: string; label: string; rate: number | null; authority: string; source: string }[] = [
+  { id: "punjab", label: "Punjab", rate: 0.16, authority: "Punjab Revenue Authority", source: "Checked against a KPMG summary of the Punjab Finance Act 2026, which says the 16% standard rate continues." },
+  { id: "sindh", label: "Sindh", rate: 0.15, authority: "Sindh Revenue Board", source: "Checked against a KPMG summary of the Sindh Finance Act 2026, which applies the 15% standard rate." },
+  { id: "kp", label: "Khyber Pakhtunkhwa", rate: 0.15, authority: "KP Revenue Authority", source: "From section 9 of the KP Sales Tax on Services Act (updated 2024). The 2026 summary reports no change." },
+  { id: "balochistan", label: "Balochistan", rate: 0.15, authority: "Balochistan Revenue Authority", source: "From the Act's own schedule (2015 text). The 2026 summary reports no change to the general rate, but we could not see a current copy of the Act." },
+  { id: "ict", label: "Islamabad", rate: 0.15, authority: "FBR (Islamabad Capital Territory)", source: "From press and tax-guide reports of the Islamabad services law. The Finance Act 2026 does not change it, but we did not read the law itself." },
 ];
 
 /** Set to an address you read to show the "Was this accurate?" link in the footer; empty hides it. */

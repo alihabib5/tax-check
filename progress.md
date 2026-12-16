@@ -140,3 +140,11 @@ Status 2026-12-16: documentation only; no source code in `src/` yet. Build windo
 - [x] WebKit (Safari engine via Playwright, iPhone 13 profile and desktop 1280): sample profile, all five tabs, no horizontal overflow, inputs 20px (no iOS zoom), blurred bottom tab bar applies, zero console errors, PNG export renders (iPhone 632x1144, desktop 1120x998) with the logo.
 - [x] Fixed: Filer/Non-Filer and Monthly/Yearly toggles were 40px; now 44px.
 - [ ] Still not tested: real Safari on a Mac or iPhone, Vercel deploy.
+
+## Provincial sales tax on services, rates check (2026-12-17)
+- [x] Punjab 16%: confirmed in KPMG "A Brief of Provincial Tax Laws 2026" (Punjab Finance Act 2026: "the standard tax rate of 16% will continue"; 5% concessions on hotels, restaurants, rent-a-car, accountants and others rose to 8%).
+- [x] Sindh 15%: confirmed in the same brief (Sindh Finance Act 2026 removed some 8% concessions so 15% applies).
+- [x] Khyber Pakhtunkhwa 15%: confirmed in the Act itself, s.9(1) proviso (kpra.gov.pk copy, updated 2024); no 2026 change reported.
+- [x] Balochistan 15% (new, was blank): Second Schedule Part B of the 2015 Act; the 2026 brief lists only reduced-rate changes. Less certain: the Act copy is the 2015 text.
+- [ ] Islamabad 15%: from secondary sources; the Finance Act 2026 text does not amend the ICT services Ordinance, but the Ordinance itself was not read.
+- [ ] Not modelled: reduced rates for specific services (IT, accountants, restaurants), registration thresholds. The app now says so and shows each province's source.
