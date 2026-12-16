@@ -127,3 +127,10 @@ Status 2026-12-16: documentation only; no source code in `src/` yet. Build windo
 - Added to Extra tools tab via `src/components/MoneyTools.tsx`: profit on savings, invoice helper, foreign remittance, provincial sales tax rate, expense tracker.
 - Rates in `src/data/taxRules2026.ts` (SAVINGS_2026, SERVICE_WITHHOLDING_2026, REMITTANCE_LIMIT_2026, SERVICES_SALES_TAX_2026). Logic in `fbrCalculator.ts`. 33 checks pass.
 - Open: confirm provincial sales tax rates and registration thresholds against PRA, SRB, KPRA and BRA notices before launch (marked as a shortcut).
+
+## UI redesign 2 (2026-12-16)
+- Style: dark green band and lime removed. Warm paper background, white cards, one green accent (green = kept, coral = lost). Dark mode kept, softer green.
+- First screen: new `IncomePanel` (Filer/Monthly toggles, salary, side income, samples) beside the live `Hero` result card, so typing starts without scrolling.
+- Navigation: five tabs, regrouped. Salary & 75% trap, Salary tools (gross-up, bonus, slip), Freelancers (invoice, sales tax, expenses), Non-Filer loss, Wealth & savings (wealth check, savings profit, remittance). `MoneyTools.tsx` now exports `FreelanceTools` and `SavingsTools`.
+- Logic, rates and labels unchanged. Not re-run after this pass: Lighthouse, real Safari, PNG download.
+- Colour pass: crisp white and blue. `--accent` blue for buttons, tabs, links, focus; `--tint` light blue result card; green (`--brand`) only on money kept; orange only on money lost. Icons, share image, manifest and exported card header moved to blue.

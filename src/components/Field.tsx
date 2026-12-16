@@ -48,7 +48,7 @@ export function NumField({ label, value, onChange, hint, prefix = "Rs", allowNeg
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-semibold">{label}</span>
-      <span className="flex items-center rounded-2xl border-2 border-transparent bg-bg transition-colors focus-within:border-brand focus-within:bg-surface">
+      <span className="flex items-center rounded-xl border border-line bg-bg transition-colors focus-within:border-ink focus-within:bg-surface">
         <span className="pl-4 text-sm font-bold text-muted">{prefix}</span>
         <input
           ref={ref}

@@ -2,8 +2,8 @@ import { emptyNonFilerInputs, noAdjustments, type Adjustments, type NonFilerInpu
 import type { WealthInput } from "@/utils/accountingEngine";
 
 export type Period = "month" | "year";
-export type TabId = "salary" | "nonfiler" | "iris" | "tools";
-export const TAB_IDS: TabId[] = ["salary", "nonfiler", "iris", "tools"];
+export type TabId = "salary" | "tools" | "freelance" | "nonfiler" | "iris";
+export const TAB_IDS: TabId[] = ["salary", "tools", "freelance", "nonfiler", "iris"];
 
 export interface AppState {
   tab: TabId;

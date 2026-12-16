@@ -1,11 +1,12 @@
 "use client";
 
+import { MoonStar } from "lucide-react";
 import { calcNonFilerLoss, calcSalaryTrap } from "@/utils/fbrCalculator";
 import { formatPercent, formatPKR } from "@/utils/formatCurrency";
-import { SAMPLES, type AppState, type SampleId } from "@/utils/appState";
+import type { AppState } from "@/utils/appState";
 
-/** The one number that matters, big, on the dark ledger band. Lime = money you keep, vermilion = money you lose. */
-export default function Hero({ s, onSample }: { s: AppState; onSample: (id: SampleId) => void }) {
+/** The one number that matters. Mint = money you keep, coral = money you lose. Same height empty or full, so nothing jumps. */
+export default function Hero({ s }: { s: AppState }) {
   const r = calcSalaryTrap(s.monthlySalary, s.sideIncome, s.adj);
   const loss = calcNonFilerLoss(s.nonFiler);
   const yearly = s.period === "year";
@@ -32,60 +33,61 @@ export default function Hero({ s, onSample }: { s: AppState; onSample: (id: Samp
     );
   }
 
-  return (
-    <section aria-label="Your result" className="mt-8">
-      {hasIncome ? (
-        <>
-          <p className="text-sm font-medium text-hero-muted">Your real take-home per {unit}</p>
-          <p key={Math.round(per(r.annualTakeHome))} className="display settle num mt-2 text-[clamp(3.25rem,13vw,6.5rem)] text-lime">
-            {formatPKR(per(r.annualTakeHome))}
-          </p>
-          <p className="num mt-3 text-base text-hero-ink">
-            after {formatPKR(per(r.tax))} tax <span className="text-hero-muted">({formatPercent(taxPct / 100)} of your income)</span>
-          </p>
-          <div aria-hidden className="mt-5 flex h-4 gap-1 overflow-hidden rounded-full">
-            <div className="rounded-full bg-hot transition-[width] duration-700 ease-out" style={{ width: `${Math.max(taxPct, taxPct > 0 ? 1.5 : 0)}%` }} />
-            <div className="flex-1 rounded-full bg-lime" />
-          </div>
-          <div className="mt-2 flex justify-between text-xs font-medium text-hero-muted">
-            <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full bg-hot" />Tax</span>
-            <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full bg-lime" />You keep</span>
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="display text-[clamp(2.5rem,10vw,4.75rem)]">See what you<br />really keep.</p>
-          <p className="mt-4 max-w-md text-base text-hero-muted">
-            Type your monthly salary below, or tap Try Sample Profile. Pakistan only, no login, nothing leaves your phone.
-          </p>
-        </>
-      )}
+  const R = 52, C = 2 * Math.PI * R;
+  const taxLen = (Math.min(taxPct, 100) / 100) * C;
+  const GAP = 3; // visible gap between the two arcs
 
-      {r.adjustmentSaving > 0 && (
-        <p className="num mt-4 inline-block rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-lime">
-          Your deductions and credits save you {formatPKR(per(r.adjustmentSaving))} per {unit}
-        </p>
+  return (
+    <section aria-label="Your result" className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#04472b_0%,#0a6b41_100%)] p-6 text-hero-ink sm:p-8">
+      <MoonStar aria-hidden strokeWidth={1.25} className="pointer-events-none absolute -right-8 -top-10 size-60 rotate-12 text-white/[0.07]" />
+      <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div className="min-w-0">
+          <p className="text-base font-semibold text-hero-muted">Your real take-home per {unit}</p>
+          <p key={Math.round(per(r.annualTakeHome))} className={`display settle num mt-3 text-[clamp(3rem,10vw,6rem)] ${hasIncome ? "" : "opacity-40"}`}>
+            {formatPKR(hasIncome ? per(r.annualTakeHome) : 0)}
+          </p>
+          {hasIncome ? (
+            <p className="num mt-4 text-lg font-medium">
+              after {formatPKR(per(r.tax))} tax <span className="text-hero-muted">({formatPercent(taxPct / 100)} of your income)</span>
+            </p>
+          ) : (
+            <p className="mt-4 max-w-sm text-lg text-hero-muted">Enter your monthly salary, or pick a sample, to see what you really keep.</p>
+          )}
+          {r.adjustmentSaving > 0 && (
+            <p className="num mt-2 text-sm font-semibold text-lime">
+              Your deductions and credits save you {formatPKR(per(r.adjustmentSaving))} per {unit}
+            </p>
+          )}
+        </div>
+        <figure className="relative shrink-0" aria-label={hasIncome ? `You keep ${formatPercent(1 - taxPct / 100)} of your income, ${formatPercent(taxPct / 100)} goes to tax` : "Income split"}>
+          <svg viewBox="0 0 120 120" className="size-32 -rotate-90 sm:size-40" aria-hidden>
+            <circle cx="60" cy="60" r={R} fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="11" />
+            {hasIncome && <circle cx="60" cy="60" r={R} fill="none" stroke="var(--lime)" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${Math.max(C - taxLen - GAP, 0)} ${C}`} strokeDashoffset={-(taxLen + GAP / 2)} className="transition-[stroke-dasharray,stroke-dashoffset] duration-700 ease-out" />}
+            {hasIncome && taxLen > 0 && <circle cx="60" cy="60" r={R} fill="none" stroke="#ff9d8e" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${Math.max(taxLen - GAP, 0)} ${C}`} strokeDashoffset={-GAP / 2} className="transition-[stroke-dasharray] duration-700 ease-out" />}
+          </svg>
+          <figcaption className="num absolute inset-0 grid place-content-center text-center">
+            <span className="text-3xl font-extrabold">{hasIncome ? formatPercent(1 - taxPct / 100) : "–"}</span>
+            <span className="text-xs font-medium text-hero-muted">kept</span>
+          </figcaption>
+        </figure>
+      </div>
+      {hasIncome && (
+        <div className="relative mt-5 flex gap-5 text-xs font-semibold text-hero-muted">
+          <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full bg-[#ff9d8e]" />Tax</span>
+          <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full bg-lime" />You keep</span>
+        </div>
       )}
 
       {stats.length > 0 && (
-        <dl className="mt-6 grid grid-cols-1 divide-y divide-hero-line border-t border-hero-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <dl className="relative mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {stats.map((x) => (
-            <div key={x.label} className="py-3 sm:px-5 sm:first:pl-0 sm:last:pr-0">
-              <dt className="text-xs font-medium text-hero-muted">{x.label}</dt>
-              <dd className={`num mt-0.5 text-lg font-bold ${x.tone === "lose" ? "text-hot" : x.tone === "keep" ? "text-lime" : "text-hero-ink"}`}>{x.value}</dd>
+            <div key={x.label} className="rounded-2xl bg-white/[0.13] px-4 py-3.5">
+              <dt className="text-xs font-semibold text-hero-muted">{x.label}</dt>
+              <dd className={`num mt-1 text-xl font-extrabold ${x.tone === "lose" ? "text-[#ffb3a8]" : x.tone === "keep" ? "text-lime" : ""}`}>{x.value}</dd>
             </div>
           ))}
         </dl>
       )}
-
-      <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Sample profiles">
-        <span className="text-xs font-medium text-hero-muted">Try a sample:</span>
-        {(Object.keys(SAMPLES) as SampleId[]).map((id) => (
-          <button key={id} onClick={() => onSample(id)} className="min-h-11 rounded-full border border-hero-line px-3.5 text-sm font-semibold text-hero-ink transition-colors hover:bg-white/10 active:scale-[0.97]">
-            {SAMPLES[id].label}
-          </button>
-        ))}
-      </div>
     </section>
   );
 }

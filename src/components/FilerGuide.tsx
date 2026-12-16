@@ -56,7 +56,7 @@ export default function FilerGuide() {
             </li>
           ))}
           <li>
-            <a className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand underline" href={FILING_2026.irisUrl} target="_blank" rel="noreferrer">
+            <a className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent underline" href={FILING_2026.irisUrl} target="_blank" rel="noreferrer">
               Open IRIS <ExternalLink size={14} aria-hidden />
             </a>
           </li>
@@ -72,7 +72,7 @@ export default function FilerGuide() {
           </button>
           <p className="mt-3 text-xs text-muted">
             Set by section 118 of the Income Tax Ordinance. FBR sometimes extends it, so confirm on{" "}
-            <a className="text-brand underline" href={FBR_SOURCE_URL} target="_blank" rel="noreferrer">fbr.gov.pk</a>.
+            <a className="text-accent underline" href={FBR_SOURCE_URL} target="_blank" rel="noreferrer">fbr.gov.pk</a>.
           </p>
         </div>
       </div>

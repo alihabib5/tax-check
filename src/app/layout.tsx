@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#073a26" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#04472b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -22,10 +22,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <RegisterSW />
-        <footer className="mx-auto max-w-5xl px-4 pb-10 pt-6 text-xs leading-relaxed text-muted">
+        <footer className="mx-auto max-w-5xl px-4 pb-28 pt-6 lg:pb-10 text-xs leading-relaxed text-muted">
           {DISCLAIMER}
           {FEEDBACK_EMAIL && (
-            <>{" "}<a className="no-print font-semibold text-brand underline" href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("TaxCheck PK: was this accurate?")}`}>Was this accurate? Tell us.</a></>
+            <>{" "}<a className="no-print font-semibold text-accent underline" href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("TaxCheck PK: was this accurate?")}`}>Was this accurate? Tell us.</a></>
           )}
         </footer>
       </body>

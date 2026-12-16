@@ -29,7 +29,7 @@ export default function IrisWealthTab({ s, set }: Props) {
         <Card title="Does it add up?">
           <p className="num text-sm font-medium text-muted">Expected year-end net worth</p>
           <p className="display num mt-1 text-[clamp(2.25rem,8vw,3.25rem)]">{formatPKR(r.expectedClosingNetWorth)}</p>
-          <p className={`num mt-4 rounded-2xl p-3.5 text-sm font-bold ${r.status === "balanced" ? "bg-good-bg text-brand" : "bg-warn-bg text-warn"}`} role="status" aria-live="polite">
+          <p className={`num mt-4 rounded-2xl p-3.5 text-sm font-bold ${r.status === "balanced" ? "border border-line" : "bg-warn-bg text-warn"}`} role="status" aria-live="polite">
             {r.status === "balanced" && "Balanced. Your numbers reconcile."}
             {r.status === "over" && `Unexplained gap: you declared ${formatPKR(r.unreconciledDelta)} more than your income explains.`}
             {r.status === "short" && `Unexplained gap: ${formatPKR(Math.abs(r.unreconciledDelta))} of money is missing from your declared net worth.`}

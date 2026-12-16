@@ -1,7 +1,6 @@
 "use client";
 
 import { Card, NumField } from "@/components/Field";
-import MoneyTools from "@/components/MoneyTools";
 import { FISCAL_MONTHS, calcBonus, calcSalarySlip, calcSalaryTrap, solveGross } from "@/utils/fbrCalculator";
 import { formatPercent, formatPKR } from "@/utils/formatCurrency";
 import type { AppState } from "@/utils/appState";
@@ -95,8 +94,6 @@ export default function ExtraToolsTab({ s, set }: Props) {
           </>
         )}
       </Card>
-
-      <div className="md:col-span-2"><MoneyTools s={s} /></div>
     </div>
   );
 }

@@ -1,50 +1,36 @@
 @import "tailwindcss";
 
-/* TaxCheck PK: bold fintech. A deep-green "ledger" band carries the one number that matters;
-   lime means money you keep, vermilion means money you lose. */
+/* TaxCheck PK: emerald. Apple-style grouped cards on a soft green-tinted ground, Pakistan-flag green for the result,
+   mint for money you keep, coral for money you lose, a touch of gold for the crescent. */
 :root {
-  --bg: #edf1ec;
+  color-scheme: light;
+  --bg: #f1f5f2;
   --surface: #ffffff;
-  --ink: #0b1a12;
-  --muted: #4d6154;
-  --line: #d3dcd4;
-  --brand: #0a6a42;
+  --raised: #e4ede7;
+  --ink: #0d1a13;
+  --muted: #5b6b62;
+  --line: #dbe5df;
+  --gold: #f6c344;
+  --gold-ink: #3a2a00;
+  --brand: #047857;
   --brand-ink: #ffffff;
-  --warn: #8a4300;
-  --warn-bg: #fdefd6;
-  --bad: #c0301a;
-  --bad-bg: #fde8e2;
-  --good-bg: #dff2e6;
-  --hero: #073a26;
-  --hero-ink: #f1f8f3;
-  --hero-muted: #a6c3b2;
-  --hero-line: rgb(255 255 255 / 0.14);
-  --lime: #cdf545;
-  --lime-ink: #0a2316;
-  --hot: #ff8a66;
-  --pill: #073a26;
-  --pill-ink: #f1f8f3;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #050f0a;
-    --surface: #0d2016;
-    --ink: #eaf3ec;
-    --muted: #94ad9d;
-    --line: #1d3828;
-    --brand: #cdf545;
-    --brand-ink: #0a2316;
-    --warn: #f0b35a;
-    --warn-bg: #2d2412;
-    --bad: #ff8f73;
-    --bad-bg: #351a14;
-    --good-bg: #123322;
-    --hero: #0b4430;
-    --pill: #cdf545;
-    --pill-ink: #0a2316;
-    --line: #2b4d3a;
-  }
+  --accent: #047857;
+  --tint: #ffffff;
+  --warn: #8a4f00;
+  --warn-bg: #fff2d6;
+  --bad: #cf3a2a;
+  --bad-bg: #ffe9e6;
+  --good-bg: #e0f5e8;
+  --hot: #ff6b57;
+  --pill: #047857;
+  --pill-ink: #ffffff;
+  --hero: #04472b;
+  --hero-ink: #ffffff;
+  --hero-muted: #b3dcc4;
+  --hero-line: rgb(255 255 255 / 0.2);
+  --lime: #8df0b9;
+  --lime-ink: #052e1a;
+  --marker: #8df0b9;
 }
 
 @theme inline {
@@ -55,6 +41,13 @@
   --color-line: var(--line);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-marker: var(--marker);
+  --color-raised: var(--raised);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  
+  --color-tint: var(--tint);
   --color-warn: var(--warn);
   --color-warn-bg: var(--warn-bg);
   --color-bad: var(--bad);
@@ -73,37 +66,32 @@
 }
 
 html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) transparent; }
-::selection { background: var(--lime); color: var(--lime-ink); }
-input, textarea { caret-color: var(--brand); }
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+input, textarea { caret-color: var(--accent); }
 h1, h2 { text-wrap: balance; }
 ::-webkit-scrollbar { height: 8px; width: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); min-height: 100dvh; -webkit-font-smoothing: antialiased; line-height: 1.5; }
 .num { font-variant-numeric: tabular-nums; }
 
-/* The big figures: heavy, tight, tabular. */
-.display { font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+/* The big figures: heavy, large, tight, tabular. Green marks money you keep. */
+.display { font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.marked { color: var(--brand); }
 
 /* One authored moment: a figure settles into place when it changes. */
-@keyframes settle { from { opacity: 0.35; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.settle { animation: settle 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes settle { from { opacity: 0.3; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+.settle { animation: settle 520ms cubic-bezier(0.34, 1.4, 0.64, 1); }
 
-/* Export card is always light so the PNG looks the same in dark mode */
-.export-card {
-  --surface: #ffffff; --ink: #0b1a12; --muted: #4d6154; --line: #d3dcd4; --brand: #0a6a42;
-  --brand-ink: #ffffff; --warn: #8a4300; --warn-bg: #fdefd6; --bad: #c0301a; --bad-bg: #fde8e2; --good-bg: #dff2e6;
-  --hero: #073a26; --hero-ink: #f1f8f3; --hero-muted: #a6c3b2;
-  background: #ffffff; color: #0b1a12; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-}
+/* Export card inherits the page tokens so the PNG matches the screen */
+.export-card { background: var(--surface); color: var(--ink); font-family: var(--font-sans); }
 
 input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; height: 44px; cursor: pointer; }
 input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 20%, transparent); }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 26px; width: 26px; margin-top: -9px; border-radius: 50%; background: var(--hero); border: 4px solid var(--lime); box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 26px; width: 26px; margin-top: -9px; border-radius: 50%; background: var(--brand); border: 4px solid var(--surface); transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); }
 input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
 input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 20%, transparent); }
-input[type="range"]::-moz-range-thumb { height: 18px; width: 18px; border-radius: 50%; background: var(--hero); border: 4px solid var(--lime); box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); }
-:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; box-shadow: 0 0 0 5px var(--hero); }
-main :focus-visible { outline-color: var(--brand); box-shadow: none; }
+input[type="range"]::-moz-range-thumb { height: 18px; width: 18px; border-radius: 50%; background: var(--brand); border: 4px solid var(--surface); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 

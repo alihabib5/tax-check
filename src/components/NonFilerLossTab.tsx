@@ -30,11 +30,11 @@ export default function NonFilerLossTab({ s, set }: Props) {
       </Card>
 
       <div className="space-y-4">
-        <section className={`rounded-3xl p-5 sm:p-7 ${s.filer ? "bg-hero text-hero-ink" : "bg-bad-bg"}`}>
+        <section className={`rounded-2xl p-5 sm:p-7 ${s.filer ? "border border-line bg-surface" : "bg-bad-bg"}`}>
           <h2 className="mb-3 text-lg font-extrabold tracking-tight">{s.filer ? "As a Filer you pay" : "As a Non-Filer you pay"}</h2>
-          <p className={`display num text-[clamp(2.5rem,9vw,3.75rem)] ${s.filer ? "text-lime" : "text-bad"}`}>{formatPKR(s.filer ? r.filerTotal : r.nonFilerTotal)}</p>
-          <p className={`mt-2 text-sm ${s.filer ? "text-hero-muted" : "text-muted"}`}>in withholding taxes per year on these items</p>
-          <p className={`num mt-4 rounded-2xl p-3.5 text-sm font-bold ${s.filer ? "bg-white/10" : "bg-surface"} ${r.filerSavings > 0 && !s.filer ? "text-bad" : ""}`}>
+          <p className={`display num text-[clamp(2.5rem,9vw,3.75rem)] ${s.filer ? "" : "text-bad"}`}><span className={s.filer ? "marked" : ""}>{formatPKR(s.filer ? r.filerTotal : r.nonFilerTotal)}</span></p>
+          <p className={`mt-2 text-sm text-muted`}>in withholding taxes per year on these items</p>
+          <p className={`num mt-4 rounded-2xl p-3.5 text-sm font-bold ${s.filer ? "border border-line" : "bg-surface"} ${r.filerSavings > 0 && !s.filer ? "text-bad" : ""}`}>
             {r.filerSavings <= 0
               ? "Enter your numbers to see what filing saves you."
               : s.filer
@@ -52,7 +52,7 @@ export default function NonFilerLossTab({ s, set }: Props) {
                     {i.label}
                     <span className="num block text-xs font-normal text-muted">
                       Filer {pct(i.filerRate)} vs Non-Filer {pct(i.nonFilerRate)}{" "}
-                      <a href={i.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-medium text-brand underline">
+                      <a href={i.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-medium text-accent underline">
                         source<ExternalLink size={11} aria-hidden />
                       </a>
                     </span>

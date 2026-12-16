@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T12:00:00Z",
+  "title": "Design System: TaxCheck PK",
+  "extensions": {
+    "colorMeta": {
+      "emerald": { "role": "primary", "displayName": "Emerald", "canonical": "#047857", "tonalRamp": ["#022c1f", "#04472b", "#065f46", "#047857", "#10a070", "#5fcf9f", "#b7ecd2", "#e0f5e8"] },
+      "flag-green-deep": { "role": "primary", "displayName": "Flag Green", "canonical": "#04472b", "tonalRamp": ["#021f13", "#033520", "#04472b", "#0a6b41", "#2f8f63", "#6db894", "#b3dcc4", "#e0f5e8"] },
+      "mint": { "role": "secondary", "displayName": "Kept Mint", "canonical": "#8df0b9", "tonalRamp": ["#052e1a", "#0b5a35", "#16854f", "#3fb77c", "#8df0b9", "#b0f5cf", "#d3fae4", "#e0f5e8"] },
+      "coral-on-green": { "role": "secondary", "displayName": "Coral", "canonical": "#ff9d8e", "tonalRamp": ["#7a1409", "#a62416", "#cf3a2a", "#ff6b57", "#ff9d8e", "#ffb3a8", "#ffe9e6", "#fff5f3"] },
+      "gold": { "role": "tertiary", "displayName": "Crescent Gold", "canonical": "#f6c344", "tonalRamp": ["#3a2a00", "#6b4f06", "#a07a10", "#d4a424", "#f6c344", "#f9d676", "#fce8ad", "#fef6dc"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0d1a13", "tonalRamp": ["#050c08", "#0d1a13", "#243329", "#3d4d43", "#5b6b62", "#8a9a91", "#dbe5df", "#e4ede7"] },
+      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#f1f5f2", "tonalRamp": ["#5b6b62", "#8a9a91", "#c3d0c8", "#dbe5df", "#e4ede7", "#f1f5f2", "#f8faf9", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The one result figure per card; 800 weight, -0.045em, tabular numerals." },
+      "large-title": { "displayName": "Large title", "purpose": "App name in the header, Apple-style." },
+      "title": { "displayName": "Title", "purpose": "Card titles." },
+      "stat": { "displayName": "Stat", "purpose": "Hero stat tile values and donut centre percentage." },
+      "body": { "displayName": "Body", "purpose": "Result sentences and descriptions." },
+      "label": { "displayName": "Label", "purpose": "Field labels, buttons, segments, hints." }
+    },
+    "shadows": [
+      { "name": "segment-thumb", "value": "0 1px 3px rgb(0 0 0 / 0.16)", "purpose": "Lifts the white thumb of a segmented control off its track." },
+      { "name": "tab-bar-blur", "value": "background: rgb(255 255 255 / 0.8); backdrop-filter: blur(24px); border-top: 1px solid rgb(0 0 0 / 0.1)", "purpose": "iOS-style translucent bottom tab bar on phones." }
+    ],
+    "motion": [
+      { "name": "spring", "value": "cubic-bezier(0.34, 1.4, 0.64, 1)", "purpose": "Overshooting spring for settle, tab and segment transitions (300ms transitions, 520ms settle)." },
+      { "name": "settle", "value": "520ms cubic-bezier(0.34, 1.4, 0.64, 1)", "purpose": "Hero figure rises 10px and scales from 0.97 when its value changes." },
+      { "name": "donut-arc", "value": "700ms ease-out", "purpose": "Keep and tax arc length and offset." },
+      { "name": "press", "value": "scale(0.95-0.97)", "purpose": "Pill and tab press feedback; all motion disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Emerald pill for the one main action.",
+      "html": "<button class=\"ds-btn-primary\">Try Sample Profile</button>",
+      "css": ".ds-btn-primary { min-height: 44px; padding: 0 20px; border: 0; border-radius: 9999px; background: #047857; color: #ffffff; font: 700 14px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; transition: opacity .15s, transform .15s; } .ds-btn-primary:hover { opacity: .85; } .ds-btn-primary:active { transform: scale(.96); } .ds-btn-primary:focus-visible { outline: 3px solid #047857; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Pill",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White pill for Reset.",
+      "html": "<button class=\"ds-btn-secondary\">Reset</button>",
+      "css": ".ds-btn-secondary { min-height: 44px; padding: 0 16px; border: 0; border-radius: 9999px; background: #ffffff; color: #0d1a13; font: 600 14px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; transition: background .15s, transform .15s; } .ds-btn-secondary:hover { background: #e4ede7; } .ds-btn-secondary:active { transform: scale(.97); } .ds-btn-secondary:focus-visible { outline: 3px solid #047857; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segment-selected",
+      "description": "Filer / Non-Filer toggle: white thumb with a small shadow on a green-grey track.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-on\">Filer</button><button>Non-Filer</button></div>",
+      "css": ".ds-seg { display: flex; gap: 2px; padding: 2px; border-radius: 12px; background: #e4ede7; } .ds-seg button { flex: 1; min-height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; color: #5b6b62; font: 600 14px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; transition: all .3s cubic-bezier(0.34, 1.4, 0.64, 1); } .ds-seg button:hover { color: #0d1a13; } .ds-seg .ds-seg-on { background: #ffffff; color: #0d1a13; box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); }"
+    },
+    {
+      "name": "Tab Pills (lg)",
+      "kind": "nav",
+      "refersTo": "tab-lg",
+      "description": "Pill tab row on desktop; selected tab is an emerald pill.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-on\">Salary &amp; 75% trap</button><button class=\"ds-tab\">Non-Filer loss</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 6px; } .ds-tab { min-height: 48px; padding: 0 14px; border: 0; border-radius: 9999px; background: #ffffff; color: #0d1a13; font: 700 13px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; white-space: nowrap; cursor: pointer; transition: all .3s cubic-bezier(0.34, 1.4, 0.64, 1); } .ds-tab:hover { background: #e4ede7; } .ds-tab:active { transform: scale(.95); } .ds-tab-on, .ds-tab-on:hover { background: #047857; color: #ffffff; } .ds-tab:focus-visible { outline: 3px solid #047857; outline-offset: 2px; }"
+    },
+    {
+      "name": "Phone Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar-item-selected",
+      "description": "iOS-style translucent blurred bottom bar: icon over short label, selected item emerald.",
+      "html": "<div class=\"ds-bar\"><button class=\"ds-bar-item ds-bar-on\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/></svg><span>Salary</span></button><button class=\"ds-bar-item\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"M7 21h10\"/><path d=\"M12 3v18\"/><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"/></svg><span>Non-Filer</span></button></div>",
+      "css": ".ds-bar { display: grid; grid-template-columns: repeat(2, 1fr); padding: 0 4px; border-top: 1px solid rgb(0 0 0 / 0.1); background: rgb(255 255 255 / 0.8); backdrop-filter: blur(24px); } .ds-bar-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; border: 0; background: transparent; color: #5b6b62; font: 500 11px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; transition: all .3s cubic-bezier(0.34, 1.4, 0.64, 1); } .ds-bar-item:active { transform: scale(.95); } .ds-bar-on { color: #047857; }"
+    },
+    {
+      "name": "Number Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Rs-prefixed tabular input in a ground-tinted well.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Monthly salary</span><span class=\"ds-field-well\"><span class=\"ds-field-prefix\">Rs</span><input class=\"ds-field-input\" placeholder=\"0\" /></span></label>",
+      "css": ".ds-field { display: block; } .ds-field-label { display: block; margin-bottom: 6px; font: 600 14px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0d1a13; } .ds-field-well { display: flex; align-items: center; border: 1px solid #dbe5df; border-radius: 12px; background: #f1f5f2; transition: border-color .15s, background .15s; } .ds-field-well:focus-within { border-color: #0d1a13; background: #ffffff; } .ds-field-prefix { padding-left: 16px; font: 700 14px ui-sans-serif, system-ui, sans-serif; color: #5b6b62; } .ds-field-input { width: 100%; min-height: 56px; padding: 8px; border: 0; outline: 0; background: transparent; color: #0d1a13; caret-color: #047857; font: 700 20px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White grouped card, 24px radius, hairline border, no shadow.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">Start here</h2><p>Content</p></section>",
+      "css": ".ds-card { padding: 28px; border: 1px solid #dbe5df; border-radius: 24px; background: #ffffff; color: #0d1a13; font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; } .ds-card-title { margin: 0 0 20px; font-size: 18px; font-weight: 800; letter-spacing: -0.025em; }"
+    },
+    {
+      "name": "Hero Result Card",
+      "kind": "custom",
+      "refersTo": "hero-card",
+      "description": "Flag-green gradient card with crescent watermark: heavy figure, donut (mint kept, coral tax) and translucent stat tiles.",
+      "html": "<section class=\"ds-hero\"><svg class=\"ds-moon\" width=\"240\" height=\"240\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 5h4\"/><path d=\"M20 3v4\"/><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg><div class=\"ds-hero-top\"><div><p class=\"ds-hero-label\">Your real take-home per month</p><p class=\"ds-display\">Rs 182,400</p><p class=\"ds-hero-sentence\">after Rs 27,600 tax <span>(13.1% of your income)</span></p></div><svg class=\"ds-donut\" viewBox=\"0 0 120 120\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"rgba(255,255,255,.18)\" stroke-width=\"11\"/><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#8df0b9\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-dasharray=\"280 327\" stroke-dashoffset=\"-47\"/><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#ff9d8e\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-dasharray=\"41 327\" stroke-dashoffset=\"-1.5\"/></svg></div><dl class=\"ds-stats\"><div><dt>Tax per month</dt><dd>Rs 27,600</dd></div><div><dt>75% trap</dt><dd class=\"ds-keep\">Clear</dd></div><div><dt>Non-Filer loss</dt><dd class=\"ds-lose\">Rs 96,000 / year</dd></div></dl></section>",
+      "css": ".ds-hero { position: relative; overflow: hidden; padding: 32px; border-radius: 24px; background: linear-gradient(150deg, #04472b 0%, #0a6b41 100%); color: #ffffff; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; } .ds-moon { position: absolute; top: -40px; right: -32px; transform: rotate(12deg); color: rgb(255 255 255 / 0.07); pointer-events: none; } .ds-hero-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; } .ds-hero-label { margin: 0; font-size: 16px; font-weight: 600; color: #b3dcc4; } .ds-display { margin: 12px 0 0; font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; } .ds-hero-sentence { margin: 16px 0 0; font-size: 18px; font-weight: 500; } .ds-hero-sentence span { color: #b3dcc4; } .ds-donut { width: 160px; height: 160px; transform: rotate(-90deg); } .ds-stats { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 0; } .ds-stats div { padding: 14px 16px; border-radius: 16px; background: rgb(255 255 255 / 0.13); } .ds-stats dt { font-size: 12px; font-weight: 600; color: #b3dcc4; } .ds-stats dd { margin: 4px 0 0; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-keep { color: #8df0b9; } .ds-lose { color: #ffb3a8; }"
+    },
+    {
+      "name": "Crescent Logo Tile",
+      "kind": "custom",
+      "refersTo": "logo-tile",
+      "description": "Gold rounded tile holding the crescent glyph; the only use of gold.",
+      "html": "<span class=\"ds-logo\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 5h4\"/><path d=\"M20 3v4\"/><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg></span>",
+      "css": ".ds-logo { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: #f6c344; color: #3a2a00; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Green Ledger on Glass",
+    "overview": "An emerald money app that follows Apple's interface habits, with a Pakistani note: the user chose emerald, a Pakistani theme and the Apple design guidelines. Grouped white cards sit on a soft green-tinted ground, a large bold title opens the page, segmented controls use a white thumb sliding on a grey-green track, and on phones a translucent blurred tab bar is pinned to the bottom. The one large surface of colour is the Hero result card, a deep Pakistan-flag green gradient with a faint crescent watermark.\n\nColour carries meaning. Emerald is the brand: primary pills and the selected tab. Mint appears only where the money is yours to keep. Coral appears only for tax and money lost. Gold is spent once, on the crescent logo tile. Everything else is ink, green-tinted ground and white. The build is code-led: system fonts, line icons from lucide-react, no raster assets, one light theme.",
+    "keyCharacteristics": [
+      "Emerald (#047857) is the brand; the Hero is a flag-green gradient (#04472b to #0a6b41).",
+      "Mint means kept; coral means tax or lost; gold is only the logo tile.",
+      "800-weight tabular display numerals at -0.045em.",
+      "White grouped cards, 24px radius, 1px hairline, no card shadows.",
+      "Apple traits: large title, segmented controls, blurred bottom tab bar on phones, spring easing, 44px-plus targets, system SF/Segoe stack.",
+      "Single light theme."
+    ],
+    "rules": [
+      { "name": "The One Brand Green Rule", "body": "Emerald is the only brand hue; flag green is its deep, one-surface form for the Hero. No second brand colour.", "section": "colors" },
+      { "name": "The Mint Means Kept Rule", "body": "Mint marks money you keep and nothing else; never a button, chip or decoration.", "section": "colors" },
+      { "name": "The Coral Means Lost Rule", "body": "Coral and Loss Red mark tax and money lost only.", "section": "colors" },
+      { "name": "The One Gold Rule", "body": "Gold appears once, as the logo tile.", "section": "colors" },
+      { "name": "The Heavy Figure Rule", "body": "Result figures use display (800, -0.045em, tabular); money is never light and never jitters.", "section": "typography" },
+      { "name": "The Quiet Depth Rule", "body": "Separation is hairline, fill and spacing. Only the segment thumb and the blurred phone bar may carry depth effects.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep emerald (#047857) as the single brand colour for primary pills and the selected tab.",
+      "Do use mint (#8df0b9) only for money kept and coral only for tax and loss.",
+      "Do set result figures at 800, -0.045em, tabular.",
+      "Do use white 24px cards with a #dbe5df hairline on the #f1f5f2 ground, and pills for buttons and lg tabs.",
+      "Do use the spring cubic-bezier(0.34, 1.4, 0.64, 1) for settle, tab and segment motion, and keep targets at 44px or more.",
+      "Do keep the page a single light theme."
+    ],
+    "donts": [
+      "Don't add a second brand colour or a second gradient; the Hero owns the only one.",
+      "Don't use mint, coral or gold as decoration, button fills or status chips.",
+      "Don't nest cards inside cards.",
+      "Don't introduce a second typeface or light-weight figures.",
+      "Don't add a dark mode."
+    ]
+  }
+}

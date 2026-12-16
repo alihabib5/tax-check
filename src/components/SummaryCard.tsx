@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
-import { ClipboardCopy, Download, Link2, Printer, ReceiptText } from "lucide-react";
+import { ClipboardCopy, Download, Link2, Printer } from "lucide-react";
 import { Card } from "@/components/Field";
 import { calcNonFilerLoss, calcSalaryTrap } from "@/utils/fbrCalculator";
 import { formatPKR } from "@/utils/formatCurrency";
@@ -65,10 +65,10 @@ export default function SummaryCard({ s }: { s: AppState }) {
   return (
     <Card title="Your summary">
       <div className="overflow-x-auto">
-        <div ref={ref} className="export-card w-full max-w-[560px] overflow-hidden rounded-3xl border border-line">
-          <div className="flex items-center justify-between gap-3 bg-hero px-5 py-4 text-hero-ink">
-            <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-extrabold tracking-tight"><span className="grid size-7 place-items-center rounded-lg bg-lime text-lime-ink"><ReceiptText size={16} aria-hidden /></span> TaxCheck PK</span>
-            <span className="text-xs text-hero-muted">{RATES_LABEL}</span>
+        <div ref={ref} className="export-card w-full max-w-[560px] overflow-hidden rounded-2xl border border-line">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+            <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-extrabold tracking-tight">TaxCheck PK</span>
+            <span className="text-xs text-muted">{RATES_LABEL}</span>
           </div>
           <div className="space-y-5 p-5 sm:p-6">
             {empty ? (
@@ -78,7 +78,7 @@ export default function SummaryCard({ s }: { s: AppState }) {
                 {salary.totalIncome > 0 && (
                   <div>
                     <p className="text-xs font-semibold text-muted">Your real monthly take-home</p>
-                    <p className="display num mt-1 text-5xl text-brand">{formatPKR(salary.monthlyTakeHome)}</p>
+                    <p className="display num mt-1 text-5xl"><span className="marked">{formatPKR(salary.monthlyTakeHome)}</span></p>
                     <p className="mt-2 text-sm text-muted">monthly take-home after {formatPKR(salary.monthlyTax)} tax</p>
                   </div>
                 )}
@@ -110,8 +110,8 @@ export default function SummaryCard({ s }: { s: AppState }) {
         </div>
       </div>
       <div className="no-print mt-3 flex flex-wrap items-center gap-2">
-        <button onClick={download} disabled={empty} className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-hero px-5 text-sm font-bold text-hero-ink transition-[filter,transform] hover:brightness-125 active:scale-[0.97] disabled:opacity-40">
-          <Download size={16} className="text-lime" aria-hidden /> Download Summary Card
+        <button onClick={download} disabled={empty} className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-pill px-5 text-sm font-bold text-pill-ink transition-[opacity,transform] hover:opacity-85 active:scale-[0.97] disabled:opacity-40">
+          <Download size={16} aria-hidden /> Download Summary Card
         </button>
         <button onClick={copy} disabled={empty} className="inline-flex min-h-12 items-center gap-1.5 rounded-full border-2 border-line px-4 text-sm font-semibold transition-colors hover:bg-bg active:scale-[0.97] disabled:opacity-40">
           <ClipboardCopy size={16} aria-hidden /> Copy as text

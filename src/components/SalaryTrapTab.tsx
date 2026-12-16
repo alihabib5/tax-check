@@ -24,12 +24,9 @@ export default function SalaryTrapTab({ s, set }: Props) {
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <Card title="Your income">
-        <div className="space-y-5">
-          <NumField label="Monthly salary" value={s.monthlySalary} onChange={(v) => set({ monthlySalary: v })} hint="Before tax, as on your payslip" />
-          <NumField label="Side income per year" value={s.sideIncome} onChange={(v) => set({ sideIncome: v })} hint="Freelancing, business, rent, anything outside salary" />
-          <div>
-            <label htmlFor="side-slider" className="mb-1 block text-sm font-semibold">What if my side income was…</label>
+      <Card title="What if my side income was…">
+        <div>
+            <label htmlFor="side-slider" className="mb-1 block text-sm font-semibold">Drag to try a different side income</label>
             <div className="relative mt-7">
               {r.annualSalary > 0 && (
                 <>
@@ -47,7 +44,6 @@ export default function SalaryTrapTab({ s, set }: Props) {
             </div>
             <p className="num text-sm font-semibold text-muted">{formatPKR(s.sideIncome)} a year</p>
           </div>
-        </div>
       </Card>
 
       {r.totalIncome === 0 ? (
@@ -58,7 +54,7 @@ export default function SalaryTrapTab({ s, set }: Props) {
           </div>
         </Card>
       ) : (
-        <section className={`self-start rounded-3xl border p-5 sm:p-7 ${r.trapTriggered ? "border-bad/40 bg-bad-bg" : "border-transparent bg-good-bg"}`}>
+        <section className={`self-start rounded-2xl border p-5 sm:p-7 ${r.trapTriggered ? "border-bad/40 bg-bad-bg" : "border-transparent bg-good-bg"}`}>
           <div className="flex gap-3" role="status" aria-live="polite">
             {r.trapTriggered ? <AlertTriangle className="mt-0.5 shrink-0 text-bad" size={24} aria-hidden /> : <CheckCircle2 className="mt-0.5 shrink-0 text-brand" size={24} aria-hidden />}
             <div className="space-y-1.5 text-sm">
@@ -90,7 +86,7 @@ export default function SalaryTrapTab({ s, set }: Props) {
 
       <Card title="Deductions and rebates (optional)" className="md:col-span-2">
         <details open={hasAdj}>
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-brand">Zakat, donations, pension</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-accent">Zakat, donations, pension</summary>
           <p className="mb-4 text-sm text-muted">Yearly amounts you paid. They change your tax and, because the 75% rule uses taxable income, can change your trap result too.</p>
           <div className="grid gap-5 sm:grid-cols-3">
             <NumField label="Zakat paid" value={s.adj.zakat} onChange={(v) => setAdj({ zakat: v })} hint="Section 60: taken off your income before tax" />
@@ -143,7 +139,7 @@ export default function SalaryTrapTab({ s, set }: Props) {
 
       <Card title="How we calculated this" className="md:col-span-2">
         <details>
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-brand">Show the slab steps</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-accent">Show the slab steps</summary>
           {r.rows.length === 0 ? <p className="text-sm text-muted">Nothing taxable yet.</p> : (
             <>
               {hasAdj && (
@@ -160,7 +156,7 @@ export default function SalaryTrapTab({ s, set }: Props) {
                   </li>
                 ))}
               </ul>
-              <a className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand underline" href={FBR_SOURCE_URL} target="_blank" rel="noreferrer">
+              <a className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent underline" href={FBR_SOURCE_URL} target="_blank" rel="noreferrer">
                 FBR source <ExternalLink size={14} aria-hidden />
               </a>
             </>

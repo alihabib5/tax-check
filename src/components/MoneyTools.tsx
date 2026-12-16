@@ -19,14 +19,10 @@ const REMITTANCE_PAPERWORK = [
   "Show the amount in your wealth statement when you file, even when no tax applies.",
 ];
 
-export default function MoneyTools({ s }: { s: AppState }) {
-  const [deposit, setDeposit] = useState(0);
-  const [ratePct, setRatePct] = useState(11);
-  const [kind, setKind] = useState<SavingsKind>("bank");
+export function FreelanceTools({ s }: { s: AppState }) {
   const [invoice, setInvoice] = useState(0);
   const [service, setService] = useState<ServiceKind>("it");
   const [paidBefore, setPaidBefore] = useState(0);
-  const [remit, setRemit] = useState(0);
   const [province, setProvince] = useState("punjab");
   const [sale, setSale] = useState(0);
   const [items, setItems] = useState<Expense[]>([]);
@@ -44,11 +40,8 @@ export default function MoneyTools({ s }: { s: AppState }) {
   }, []);
   useEffect(() => { if (loaded) localStorage.setItem(EXPENSE_KEY, JSON.stringify(items)); }, [items, loaded]);
 
-  const savings = calcSavings(deposit, ratePct, kind, s.filer);
-  const other = calcSavings(deposit, ratePct, kind, !s.filer);
   const inv = calcInvoice(invoice, service, s.filer, paidBefore);
   const invOther = calcInvoice(invoice, service, !s.filer, paidBefore);
-  const rem = calcRemittance(remit);
   const prov = SERVICES_SALES_TAX_2026.find((p) => p.id === province) ?? SERVICES_SALES_TAX_2026[0];
   const expenseTotal = items.reduce((t, e) => t + e.amount, 0);
   const exp = calcExpenseSaving(s.monthlySalary, s.sideIncome, expenseTotal, s.adj);
@@ -61,30 +54,6 @@ export default function MoneyTools({ s }: { s: AppState }) {
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <Card title="Profit on savings">
-        <div className="space-y-4">
-          <NumField label="Amount saved" value={deposit} onChange={setDeposit} />
-          <div className="grid grid-cols-2 gap-3">
-            <NumField label="Yearly profit rate" value={ratePct} onChange={setRatePct} prefix="%" />
-            <label className="block"><span className="mb-1.5 block text-sm font-semibold">Where</span>
-              <select value={kind} onChange={(e) => setKind(e.target.value as SavingsKind)} className={selectCls}>
-                <option value="bank">Bank account</option><option value="certificates">Savings certificates</option>
-              </select>
-            </label>
-          </div>
-          <div className="text-sm" role="status" aria-live="polite">
-            {deposit <= 0 ? <p className="text-muted">Enter an amount to see your profit after tax.</p> : (
-              <>
-                <p className="num text-lg">You keep <b className="font-extrabold text-brand">{formatPKR(savings.afterTax)}</b> <span className="text-sm text-muted">of {formatPKR(savings.profit)} a year</span></p>
-                <p className="num">Tax at source: <b>{formatPKR(savings.tax)}</b> ({formatPercent(savings.rate, 0)} as a {s.filer ? "Filer" : "Non-Filer"})</p>
-                <p className="num text-muted">{s.filer ? "Non-Filers" : "Filers"} would {s.filer ? "lose" : "keep"} {formatPKR(Math.abs(other.tax - savings.tax))} more.</p>
-                {savings.overLimit && <p className="mt-1 font-medium text-warn">Profit above {formatPKR(SAVINGS_2026.finalTaxLimit)} a year is not covered by this final tax. It is taxed on the income slabs instead.</p>}
-              </>
-            )}
-          </div>
-        </div>
-      </Card>
-
       <Card title="Invoice helper">
         <div className="space-y-4">
           <NumField label="Invoice amount" value={invoice} onChange={setInvoice} hint="For a client who must deduct tax: a company, government body, or business with turnover of Rs 50 million or more" />
@@ -106,24 +75,6 @@ export default function MoneyTools({ s }: { s: AppState }) {
           </div>
         </div>
       </Card>
-
-      <Card title="Money sent from abroad">
-        <div className="space-y-4">
-          <NumField label="Received from family abroad this tax year" value={remit} onChange={setRemit} hint="Through a bank, exchange company or money transfer operator" />
-          <div className="text-sm" role="status" aria-live="polite">
-            {remit <= 0 ? <p className="text-muted">Enter an amount to see what the bank will ask for.</p> : (
-              <>
-                <p className="num text-lg font-extrabold text-brand">Within the limit, the bank certificate is enough</p>
-                <p className="num">The tax office will not ask where the first {formatPKR(REMITTANCE_LIMIT_2026)} a year came from if you hold the bank&apos;s encashment certificate. Yours: <b>{formatPKR(rem.exempt)}</b>.</p>
-                {rem.needsProof > 0 && <p className="mt-1 font-medium text-warn">The extra {formatPKR(rem.needsProof)} needs proof of where it came from, or the tax office can treat it as undeclared income.</p>}
-              </>
-            )}
-            <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted">Paperwork</p>
-            <ul className="mt-1 list-disc space-y-1 pl-5">{REMITTANCE_PAPERWORK.map((p) => <li key={p}>{p}</li>)}</ul>
-          </div>
-        </div>
-      </Card>
-
       <Card title="Sales tax on services">
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
@@ -150,7 +101,6 @@ export default function MoneyTools({ s }: { s: AppState }) {
           </div>
         </div>
       </Card>
-
       <Card title="Expense tracker" className="md:col-span-2">
         <div className="grid gap-5 md:grid-cols-2 md:items-start">
           <div className="space-y-3">
@@ -187,6 +137,61 @@ export default function MoneyTools({ s }: { s: AppState }) {
                   <p className="mt-1 text-xs text-muted">Keep receipts. Only costs that are wholly for the business count, and the tax office can ask for proof.</p>
                 </>
               )}
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+export function SavingsTools({ s }: { s: AppState }) {
+  const [deposit, setDeposit] = useState(0);
+  const [ratePct, setRatePct] = useState(11);
+  const [kind, setKind] = useState<SavingsKind>("bank");
+  const [remit, setRemit] = useState(0);
+
+  const savings = calcSavings(deposit, ratePct, kind, s.filer);
+  const other = calcSavings(deposit, ratePct, kind, !s.filer);
+  const rem = calcRemittance(remit);
+
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <Card title="Profit on savings">
+        <div className="space-y-4">
+          <NumField label="Amount saved" value={deposit} onChange={setDeposit} />
+          <div className="grid grid-cols-2 gap-3">
+            <NumField label="Yearly profit rate" value={ratePct} onChange={setRatePct} prefix="%" />
+            <label className="block"><span className="mb-1.5 block text-sm font-semibold">Where</span>
+              <select value={kind} onChange={(e) => setKind(e.target.value as SavingsKind)} className={selectCls}>
+                <option value="bank">Bank account</option><option value="certificates">Savings certificates</option>
+              </select>
+            </label>
+          </div>
+          <div className="text-sm" role="status" aria-live="polite">
+            {deposit <= 0 ? <p className="text-muted">Enter an amount to see your profit after tax.</p> : (
+              <>
+                <p className="num text-lg">You keep <b className="font-extrabold text-brand">{formatPKR(savings.afterTax)}</b> <span className="text-sm text-muted">of {formatPKR(savings.profit)} a year</span></p>
+                <p className="num">Tax at source: <b>{formatPKR(savings.tax)}</b> ({formatPercent(savings.rate, 0)} as a {s.filer ? "Filer" : "Non-Filer"})</p>
+                <p className="num text-muted">{s.filer ? "Non-Filers" : "Filers"} would {s.filer ? "lose" : "keep"} {formatPKR(Math.abs(other.tax - savings.tax))} more.</p>
+                {savings.overLimit && <p className="mt-1 font-medium text-warn">Profit above {formatPKR(SAVINGS_2026.finalTaxLimit)} a year is not covered by this final tax. It is taxed on the income slabs instead.</p>}
+              </>
+            )}
+          </div>
+        </div>
+      </Card>
+      <Card title="Money sent from abroad">
+        <div className="space-y-4">
+          <NumField label="Received from family abroad this tax year" value={remit} onChange={setRemit} hint="Through a bank, exchange company or money transfer operator" />
+          <div className="text-sm" role="status" aria-live="polite">
+            {remit <= 0 ? <p className="text-muted">Enter an amount to see what the bank will ask for.</p> : (
+              <>
+                <p className="num text-lg font-extrabold text-brand">Within the limit, the bank certificate is enough</p>
+                <p className="num">The tax office will not ask where the first {formatPKR(REMITTANCE_LIMIT_2026)} a year came from if you hold the bank&apos;s encashment certificate. Yours: <b>{formatPKR(rem.exempt)}</b>.</p>
+                {rem.needsProof > 0 && <p className="mt-1 font-medium text-warn">The extra {formatPKR(rem.needsProof)} needs proof of where it came from, or the tax office can treat it as undeclared income.</p>}
+              </>
+            )}
+            <p className="mt-3 text-sm font-semibold">Paperwork</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">{REMITTANCE_PAPERWORK.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
         </div>
       </Card>
