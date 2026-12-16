@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Briefcase, ChevronDown, Info, Landmark, Lock, Scale, Wallet, Wrench, type LucideIcon } from "lucide-react";
+import { Briefcase, ChevronDown, Info, Landmark, Scale, Wallet, Wrench, type LucideIcon } from "lucide-react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import SalaryTrapTab from "@/components/SalaryTrapTab";
@@ -10,7 +10,7 @@ import IrisWealthTab from "@/components/IrisWealthTab";
 import ExtraToolsTab from "@/components/ExtraToolsTab";
 import IncomePanel from "@/components/IncomePanel";
 import { FreelanceTools, SavingsTools } from "@/components/MoneyTools";
-import AboutCard from "@/components/AboutCard";
+import AboutCard, { DataFlowCard } from "@/components/AboutCard";
 import SummaryCard from "@/components/SummaryCard";
 import { FBR_SOURCE_URL, RATES_LABEL, RATES_LAST_VERIFIED } from "@/data/taxRules2026";
 import { SAMPLES, defaultState, restoreState, type AppState, type SampleId, type TabId } from "@/utils/appState";
@@ -54,9 +54,6 @@ export default function Home() {
 
   const notes = (
     <>
-      <p className="inline-flex items-center gap-2 text-xs font-medium text-muted">
-        <Lock size={14} className="text-brand" aria-hidden /> <a href="#data" className="underline-offset-2 hover:underline">Nothing leaves your device. No login, no server.</a>
-      </p>
       <details className="group text-xs text-muted">
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
           <Info size={16} className="shrink-0 text-brand" aria-hidden />
@@ -75,7 +72,9 @@ export default function Home() {
     <div className="mx-auto max-w-[1180px] px-4 pb-4 pt-4 sm:pt-6 lg:px-8 lg:pb-4">
       <Header onSample={() => loadSample("sideIncome")} onReset={() => { setS(defaultState); setShared(false); }} />
 
-      <div className="mt-5"><Hero s={s} /></div>
+      <div className="mt-3"><DataFlowCard /></div>
+
+      <div className="mt-3"><Hero s={s} /></div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[372px_minmax(0,1fr)] lg:items-start">
         <aside className="no-print space-y-2 lg:sticky lg:top-5">

@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, ExternalLink, Info } from "lucide-react";
 import { ADJUSTMENT_RULES_2026 } from "@/data/taxRules2026";
-import { Card, NumField } from "@/components/Field";
+import { Card, Disclosure, NumField } from "@/components/Field";
 import { FBR_SOURCE_URL, SALARY_SHARE_THRESHOLD } from "@/data/taxRules2026";
 import { calcRaiseWarning, calcSalaryTrap, quickCompare } from "@/utils/fbrCalculator";
 import { formatPercent, formatPKR } from "@/utils/formatCurrency";
@@ -14,6 +15,10 @@ export default function SalaryTrapTab({ s, set }: Props) {
   const r = calcSalaryTrap(s.monthlySalary, s.sideIncome, s.adj);
   const setAdj = (p: Partial<AppState["adj"]>) => set({ adj: { ...s.adj, ...p } });
   const hasAdj = s.adj.zakat + s.adj.donations + s.adj.pension > 0;
+  // Open by default when saved or shared numbers already include deductions; opens by itself once if they appear later, and never closes while you edit.
+  const [adjOpen, setAdjOpen] = useState(hasAdj);
+  useEffect(() => { if (hasAdj) setAdjOpen(true); }, [hasAdj]);
+  const [stepsOpen, setStepsOpen] = useState(false);
   const raise = calcRaiseWarning(s.monthlySalary, s.monthlyRaise, s.sideIncome, s.adj);
   const yearly = s.period === "year";
   const per = (annual: number) => (yearly ? annual : annual / 12);
@@ -84,9 +89,9 @@ export default function SalaryTrapTab({ s, set }: Props) {
         </section>
       )}
 
-      <Card title="Deductions and rebates (optional)" className="md:col-span-2">
-        <details open={hasAdj}>
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-accent">Zakat, donations, pension</summary>
+      <Disclosure title="Deductions and rebates (optional)" className="md:col-span-2" open={adjOpen} onOpenChange={setAdjOpen}
+        hint={r.totalIncome > 0 && r.adjustmentSaving > 0 ? `Saving you ${formatPKR(r.adjustmentSaving)} a year` : "Zakat, donations, pension"}>
+        <>
           <p className="mb-4 text-sm text-muted">Yearly amounts you paid. They change your tax and, because the 75% rule uses taxable income, can change your trap result too.</p>
           <div className="grid gap-5 sm:grid-cols-3">
             <NumField label="Zakat paid" value={s.adj.zakat} onChange={(v) => setAdj({ zakat: v })} hint="Section 60: taken off your income before tax" />
@@ -105,8 +110,8 @@ export default function SalaryTrapTab({ s, set }: Props) {
             <Info size={14} className="mt-0.5 shrink-0" aria-hidden />
             <span>The 25% teacher and researcher rebate ended after tax year {ADJUSTMENT_RULES_2026.teacherRebateEndedAfterTaxYear} and the Finance Act 2026 does not bring it back, so it is not applied. Donations are assumed to go to non-associates.</span>
           </p>
-        </details>
-      </Card>
+        </>
+      </Disclosure>
 
       <Card title="Quick compare (salary only)" className="md:col-span-2">
         <div className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -127,8 +132,10 @@ export default function SalaryTrapTab({ s, set }: Props) {
           <div className="text-sm">
             {s.monthlySalary > 0 && s.monthlyRaise > 0 ? (
               <>
-                <p className="num">Extra tax: <b>{formatPKR(raise.extraMonthlyTax)}</b> / month</p>
-                <p className="num mt-1 text-lg">You keep: <b className="font-extrabold text-brand">{formatPKR(raise.keptMonthly)}</b> <span className="text-sm text-muted">of the {formatPKR(s.monthlyRaise)}</span></p>
+                {raise.extraMonthlyTax < 0
+                  ? <p className="num">Your tax <b>drops</b> by <b>{formatPKR(-raise.extraMonthlyTax)}</b> / month</p>
+                  : <p className="num">Extra tax: <b>{formatPKR(raise.extraMonthlyTax)}</b> / month</p>}
+                <p className="num mt-1 text-lg">You keep: <b className="font-extrabold text-brand">{formatPKR(raise.keptMonthly)}</b> <span className="text-sm text-muted">{raise.keptMonthly > s.monthlyRaise ? `(more than the ${formatPKR(s.monthlyRaise)} raise)` : `of the ${formatPKR(s.monthlyRaise)}`}</span></p>
                 {raise.leavesTrap && <p className="mt-2 font-medium text-brand">This raise lifts your salary above 75% of income, so you leave the trap and pay salaried rates.</p>}
                 {raise.slabChanged && <p className="mt-2 font-medium text-warn">This raise moves you into a higher tax slab ({formatPercent(raise.newMarginalRate, 0)} on every extra rupee).</p>}
               </>
@@ -137,9 +144,8 @@ export default function SalaryTrapTab({ s, set }: Props) {
         </div>
       </Card>
 
-      <Card title="How we calculated this" className="md:col-span-2">
-        <details>
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-bold text-accent">Show the slab steps</summary>
+      <Disclosure title="How we calculated this" hint="Show the slab steps" className="md:col-span-2" open={stepsOpen} onOpenChange={setStepsOpen}>
+        <>
           {r.rows.length === 0 ? <p className="text-sm text-muted">Nothing taxable yet.</p> : (
             <>
               {hasAdj && (
@@ -161,8 +167,8 @@ export default function SalaryTrapTab({ s, set }: Props) {
               </a>
             </>
           )}
-        </details>
-      </Card>
+        </>
+      </Disclosure>
     </div>
   );
 }

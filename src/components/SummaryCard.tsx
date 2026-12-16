@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
+import { LogoMark } from "@/components/Logo";
 import { ClipboardCopy, Download, Link2, Printer } from "lucide-react";
 import { Card } from "@/components/Field";
 import { calcNonFilerLoss, calcSalaryTrap } from "@/utils/fbrCalculator";
@@ -67,7 +68,7 @@ export default function SummaryCard({ s }: { s: AppState }) {
       <div className="overflow-x-auto">
         <div ref={ref} className="export-card w-full max-w-[560px] overflow-hidden rounded-2xl border border-line">
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-            <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-extrabold tracking-tight">TaxCheck PK</span>
+            <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-extrabold tracking-tight"><LogoMark size={28} /> TaxCheck PK</span>
             <span className="text-xs text-muted">{RATES_LABEL}</span>
           </div>
           <div className="space-y-5 p-5 sm:p-6">

@@ -134,3 +134,9 @@ Status 2026-12-16: documentation only; no source code in `src/` yet. Build windo
 - Navigation: five tabs, regrouped. Salary & 75% trap, Salary tools (gross-up, bonus, slip), Freelancers (invoice, sales tax, expenses), Non-Filer loss, Wealth & savings (wealth check, savings profit, remittance). `MoneyTools.tsx` now exports `FreelanceTools` and `SavingsTools`.
 - Logic, rates and labels unchanged. Not re-run after this pass: Lighthouse, real Safari, PNG download.
 - Colour pass: crisp white and blue. `--accent` blue for buttons, tabs, links, focus; `--tint` light blue result card; green (`--brand`) only on money kept; orange only on money lost. Icons, share image, manifest and exported card header moved to blue.
+
+## Safari (WebKit) + PNG + Lighthouse on the emerald redesign (2026-12-17)
+- [x] Lighthouse (production build, Chrome headless): desktop 100 / 100 / 100 / 100; mobile accessibility, best practices, SEO 100, performance 85-99 across runs (TBT noise while other tools ran; the quiet run matched the earlier 99).
+- [x] WebKit (Safari engine via Playwright, iPhone 13 profile and desktop 1280): sample profile, all five tabs, no horizontal overflow, inputs 20px (no iOS zoom), blurred bottom tab bar applies, zero console errors, PNG export renders (iPhone 632x1144, desktop 1120x998) with the logo.
+- [x] Fixed: Filer/Non-Filer and Monthly/Yearly toggles were 40px; now 44px.
+- [ ] Still not tested: real Safari on a Mac or iPhone, Vercel deploy.

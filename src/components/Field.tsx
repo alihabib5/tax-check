@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 interface NumFieldProps {
   label: string;
@@ -80,6 +81,35 @@ export function Card({ title, children, className = "" }: { title?: string; chil
     <section className={`rounded-3xl border border-line bg-surface p-5 sm:p-7 ${className}`}>
       {title && <h2 className="mb-5 text-lg font-extrabold tracking-tight">{title}</h2>}
       {children}
+    </section>
+  );
+}
+
+/** A card that opens and closes like a dropdown. The whole header is the button, so the arrow, title and hint all work as one big tap target.
+ *  Closed content is inert: no tab stops, hidden from screen readers. The parent owns `open`, so typing in a field never closes it. */
+export function Disclosure({ title, hint, open, onOpenChange, className = "", children }: {
+  title: string; hint?: string; open: boolean; onOpenChange: (open: boolean) => void; className?: string; children: React.ReactNode;
+}) {
+  const panelId = useId();
+  return (
+    <section className={`rounded-3xl border border-line bg-surface ${className}`}>
+      <h2>
+        <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => onOpenChange(!open)}
+          className="flex min-h-16 w-full items-center gap-4 rounded-3xl px-5 py-4 text-left transition-colors hover:bg-raised/50 sm:px-7">
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-extrabold tracking-tight">{title}</span>
+            {hint && <span className="mt-0.5 block text-sm font-medium text-muted">{hint}</span>}
+          </span>
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-raised">
+            <ChevronDown size={20} className={`transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${open ? "rotate-180" : ""}`} />
+          </span>
+        </button>
+      </h2>
+      <div id={panelId} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden" inert={!open}>
+          <div className="px-5 pb-5 sm:px-7 sm:pb-7">{children}</div>
+        </div>
+      </div>
     </section>
   );
 }

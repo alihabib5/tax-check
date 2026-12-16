@@ -6,7 +6,7 @@ import { SAMPLES, type AppState, type SampleId } from "@/utils/appState";
 interface Props { s: AppState; set: (p: Partial<AppState>) => void; onSample: (id: SampleId) => void }
 
 const seg = (on: boolean) =>
-  `min-h-10 flex-1 whitespace-nowrap rounded-[9px] px-4 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${on ? "bg-surface text-ink shadow-[0_1px_3px_rgb(0_0_0/0.16)]" : "text-muted hover:text-ink"}`;
+  `min-h-11 flex-1 whitespace-nowrap rounded-[9px] px-4 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${on ? "bg-surface text-ink shadow-[0_1px_3px_rgb(0_0_0/0.16)]" : "text-muted hover:text-ink"}`;
 const group = "flex gap-0.5 rounded-xl bg-raised p-0.5";
 
 /** The numbers every tab uses, always in view at the top. */
