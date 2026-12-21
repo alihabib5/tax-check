@@ -17,12 +17,12 @@ import { SAMPLES, defaultState, restoreState, type AppState, type SampleId, type
 import { readShareHash } from "@/utils/shareLink";
 
 const STORAGE_KEY = "taxcheck-pk-v1";
-const TABS: { id: TabId; label: string; short: string; Icon: LucideIcon }[] = [
-  { id: "salary", label: "Salary & 75% trap", short: "Salary", Icon: Wallet },
-  { id: "tools", label: "Salary tools", short: "Tools", Icon: Wrench },
-  { id: "freelance", label: "Freelancers", short: "Freelance", Icon: Briefcase },
-  { id: "nonfiler", label: "Non-Filer loss", short: "Non-Filer", Icon: Scale },
-  { id: "iris", label: "Wealth & savings", short: "Wealth", Icon: Landmark },
+const TABS: { id: TabId; label: string; short: string; hint: string; Icon: LucideIcon }[] = [
+  { id: "salary", label: "Salary & 75% trap", short: "Salary", hint: "What you keep, and whether side income pushes you into higher rates.", Icon: Wallet },
+  { id: "tools", label: "Salary tools", short: "Tools", hint: "Gross salary to ask for, bonus tax and your month-by-month slip.", Icon: Wrench },
+  { id: "freelance", label: "Freelancers", short: "Freelance", hint: "Tax a client holds back, sales tax on your bill and your expenses.", Icon: Briefcase },
+  { id: "nonfiler", label: "Non-Filer loss", short: "Non-Filer", hint: "What not filing a tax return costs you in a year.", Icon: Scale },
+  { id: "iris", label: "Wealth & savings", short: "Wealth", hint: "Check your wealth statement, savings tax and money from abroad.", Icon: Landmark },
 ];
 
 export default function Home() {
@@ -49,8 +49,14 @@ export default function Home() {
     if (ready) try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch { /* storage blocked (private mode) */ }
   }, [s, ready]);
 
+  const active = TABS.find((t) => t.id === s.tab) ?? TABS[0];
+  // below lg the tool sits far under the result and inputs, so a tab tap or "see why" must take you there
+  const goTo = (id: string) => requestAnimationFrame(() => {
+    if (window.innerWidth < 1024) document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  const openTab = (tab: TabId) => { set({ tab }); goTo("tool"); };
   const set = (p: Partial<AppState>) => setS((prev) => ({ ...prev, ...p }));
-  const loadSample = (id: SampleId) => { setS({ ...SAMPLES[id].state, tab: s.tab, period: s.period }); setShared(false); };
+  const loadSample = (id: SampleId) => { setS({ ...SAMPLES[id].state, tab: s.tab, period: s.period, filer: s.filer }); setShared(false); };
 
   const notes = (
     <>
@@ -78,16 +84,16 @@ export default function Home() {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[372px_minmax(0,1fr)] lg:items-start">
         <aside className="no-print space-y-2 lg:sticky lg:top-5">
-          <IncomePanel s={s} set={set} onSample={loadSample} />
+          <IncomePanel s={s} set={set} onSample={loadSample} onSee={() => openTab("salary")} />
           <div className="px-2">{notes}</div>
         </aside>
 
-        <main className="min-w-0 space-y-5">
+        <main id="tool" className="min-w-0 scroll-mt-3 space-y-5">
           <div role="tablist" aria-label="Calculators" className="no-print fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-surface/95 px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_rgba(13,26,19,0.06)] backdrop-blur-xl lg:static lg:flex lg:flex-nowrap lg:gap-1.5 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             {TABS.map(({ id, label, short, Icon }) => {
               const on = s.tab === id;
               return (
-                <button key={id} role="tab" aria-selected={on} onClick={() => set({ tab: id })}
+                <button key={id} role="tab" aria-selected={on} onClick={() => openTab(id)}
                   className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] active:scale-95 lg:min-h-12 lg:flex-row lg:gap-1.5 lg:rounded-full lg:px-3.5 lg:text-[13px] lg:font-bold ${on ? "text-brand lg:bg-brand lg:text-brand-ink" : "text-muted lg:bg-surface lg:text-ink lg:hover:bg-raised"}`}>
                   <Icon size={22} aria-hidden className="lg:size-[18px]" />
                   <span className="lg:hidden">{short}</span>
@@ -104,7 +110,19 @@ export default function Home() {
             </p>
           )}
 
-          <div role="tabpanel">
+          <div className="no-print flex items-start justify-between gap-3 px-1">
+            <div className="min-w-0">
+              <h2 className="text-2xl font-extrabold tracking-tight">{active.label}</h2>
+              <p className="mt-1 text-sm text-muted">{active.hint}</p>
+            </div>
+            {(s.tab === "salary" || s.tab === "tools" || s.tab === "freelance") && (
+              <button type="button" onClick={() => goTo("numbers")} className="min-h-11 shrink-0 rounded-full bg-surface px-4 text-sm font-bold text-brand lg:hidden">
+                Edit numbers
+              </button>
+            )}
+          </div>
+
+          <div role="tabpanel" className="@container">
             {s.tab === "salary" && <SalaryTrapTab s={s} set={set} />}
             {s.tab === "tools" && <ExtraToolsTab s={s} set={set} />}
             {s.tab === "freelance" && <FreelanceTools s={s} />}

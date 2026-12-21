@@ -11,11 +11,12 @@ export default function IrisWealthTab({ s, set }: Props) {
   const w = s.wealth;
   const up = (p: Partial<typeof w>) => set({ wealth: { ...w, ...p } });
   const r = reconcileWealth(w);
+  const empty = Object.values(w).every((v) => !v);
   const toggle = (item: string) =>
     set({ checked: s.checked.includes(item) ? s.checked.filter((c) => c !== item) : [...s.checked, item] });
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 @2xl:grid-cols-2">
       <Card title="Wealth statement check">
         <div className="space-y-5">
           <NumField label="Net worth at start of year" value={w.openingNetWorth} onChange={(v) => up({ openingNetWorth: v })} hint="Assets minus loans. Use a minus sign if loans are bigger" allowNegative />
@@ -25,12 +26,13 @@ export default function IrisWealthTab({ s, set }: Props) {
           <NumField label="Net worth you will declare at year end" value={w.declaredClosingNetWorth} onChange={(v) => up({ declaredClosingNetWorth: v })} allowNegative />
         </div>
       </Card>
-      <div className="space-y-4">
-        <Card title="Does it add up?">
+      {/* one column: the answer sits above the long form */}
+      <div className="space-y-4 @max-2xl:contents">
+        <Card title="Does it add up?" className="@max-2xl:order-first">
           <p className="num text-sm font-medium text-muted">Expected year-end net worth</p>
           <p className="display num mt-1 text-[clamp(2.25rem,8vw,3.25rem)]">{formatPKR(r.expectedClosingNetWorth)}</p>
-          <p className={`num mt-4 rounded-2xl p-3.5 text-sm font-bold ${r.status === "balanced" ? "border border-line" : "bg-warn-bg text-warn"}`} role="status" aria-live="polite">
-            {r.status === "balanced" && "Balanced. Your numbers reconcile."}
+          <p className={`num mt-4 rounded-2xl p-3.5 text-sm font-bold ${r.status === "balanced" || empty ? "border border-line" : "bg-warn-bg text-warn"}`} role="status" aria-live="polite">
+            {empty ? "Enter your numbers below to check." : r.status === "balanced" && "Balanced. Your numbers reconcile."}
             {r.status === "over" && `Unexplained gap: you declared ${formatPKR(r.unreconciledDelta)} more than your income explains.`}
             {r.status === "short" && `Unexplained gap: ${formatPKR(Math.abs(r.unreconciledDelta))} of money is missing from your declared net worth.`}
           </p>

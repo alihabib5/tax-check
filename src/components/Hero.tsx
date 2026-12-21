@@ -38,7 +38,7 @@ export default function Hero({ s, onSample }: { s: AppState; onSample?: () => vo
   const GAP = 3; // visible gap between the two arcs
 
   return (
-    <section aria-label="Your result" className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#04472b_0%,#0a6b41_100%)] p-6 text-hero-ink sm:p-8">
+    <section aria-label="Your result" className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#04472b_0%,#0a6b41_100%)] p-5 text-hero-ink sm:p-8">
       <MoonStar aria-hidden strokeWidth={1.25} className="pointer-events-none absolute -right-8 -top-10 size-60 rotate-12 text-white/[0.07]" />
       <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="min-w-0">
@@ -66,7 +66,7 @@ export default function Hero({ s, onSample }: { s: AppState; onSample?: () => vo
             </p>
           )}
         </div>
-        <figure className={`relative shrink-0 ${hasIncome ? "" : "hidden sm:block"}`} aria-label={hasIncome ? `You keep ${formatPercent(1 - taxPct / 100)} of your income, ${formatPercent(taxPct / 100)} goes to tax` : "Income split"}>
+        <figure className="relative hidden shrink-0 sm:block" aria-label={hasIncome ? `You keep ${formatPercent(1 - taxPct / 100)} of your income, ${formatPercent(taxPct / 100)} goes to tax` : "Income split"}>
           <svg viewBox="0 0 120 120" className="size-32 -rotate-90 sm:size-40" aria-hidden>
             <circle cx="60" cy="60" r={R} fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="11" />
             {hasIncome && <circle cx="60" cy="60" r={R} fill="none" stroke="var(--lime)" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${Math.max(C - taxLen - GAP, 0)} ${C}`} strokeDashoffset={-(taxLen + GAP / 2)} className="transition-[stroke-dasharray,stroke-dashoffset] duration-700 ease-out" />}
@@ -79,18 +79,18 @@ export default function Hero({ s, onSample }: { s: AppState; onSample?: () => vo
         </figure>
       </div>
       {hasIncome && (
-        <div className="relative mt-5 flex gap-5 text-xs font-semibold text-hero-muted">
+        <div className="relative mt-5 hidden gap-5 text-xs sm:flex font-semibold text-hero-muted">
           <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full bg-[#ff9d8e]" />Tax</span>
           <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full bg-lime" />You keep</span>
         </div>
       )}
 
       {stats.length > 0 && (
-        <dl className="relative mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <dl className="relative mt-4 grid grid-cols-1 gap-2 sm:mt-6 sm:grid-cols-3 sm:gap-3">
           {stats.map((x) => (
-            <div key={x.label} className="rounded-2xl bg-white/[0.13] px-4 py-3.5">
+            <div key={x.label} className="flex items-center justify-between gap-3 rounded-2xl bg-white/[0.13] px-4 py-2.5 sm:block sm:py-3.5">
               <dt className="text-xs font-semibold text-hero-muted">{x.label}</dt>
-              <dd className={`num mt-1 text-xl font-extrabold ${x.tone === "lose" ? "text-[#ffb3a8]" : x.tone === "keep" ? "text-lime" : ""}`}>{x.value}</dd>
+              <dd className={`num text-right text-base font-extrabold sm:mt-1 sm:text-left sm:text-xl ${x.tone === "lose" ? "text-[#ffb3a8]" : x.tone === "keep" ? "text-lime" : ""}`}>{x.value}</dd>
             </div>
           ))}
         </dl>

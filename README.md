@@ -46,7 +46,7 @@ Extras: a "How to become a Filer" guide, a countdown to the 30 September 2027 de
 ## Try it in 5 seconds
 
 - Open the app. It starts on the calculator with no sign-in.
-- Press **Try Sample Profile** in the header. It loads Rs 200,000/month salary plus Rs 800,000/year side income: take-home **Rs 212,500/month**, tax Rs 54,167/month, the 75% trap costs **Rs 334,000/year**, and the Non-Filer loss is **Rs 249,800/year**.
+- Press **Try Sample Profile** in the header. It loads Rs 200,000/month salary plus Rs 800,000/year side income: take-home **Rs 212,500/month**, tax Rs 54,167/month, the 75% trap costs **Rs 334,000/year**, and filing saves **Rs 249,800/year** (switch to Non-Filer to see it as a loss).
 - Press **Download Summary Card** on the result to export a PNG.
 - Press **Reset** to clear everything.
 

@@ -24,11 +24,12 @@ export default function SalaryTrapTab({ s, set }: Props) {
   const per = (annual: number) => (yearly ? annual : annual / 12);
   const unit = yearly ? "year" : "month";
 
+  const safeSide = formatPKR(Math.floor(per(r.maxSafeSideIncome))); // rounded down so the advice is never over the line
   const sliderMax = Math.max(r.annualSalary, 1_200_000);
   const tickLeft = Math.min(100, (r.maxSafeSideIncome / sliderMax) * 100);
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 @2xl:grid-cols-2">
       <Card title="What if my side income was…">
         <div>
             <label htmlFor="side-slider" className="mb-1 block text-sm font-semibold">Drag to try a different side income</label>
@@ -47,37 +48,39 @@ export default function SalaryTrapTab({ s, set }: Props) {
                 className="w-full"
               />
             </div>
-            <p className="num text-sm font-semibold text-muted">{formatPKR(s.sideIncome)} a year</p>
+            <p className="num text-sm font-semibold text-muted">{formatPKR(per(s.sideIncome))} a {unit}</p>
           </div>
       </Card>
 
       {r.totalIncome === 0 ? (
-        <Card title="The 75% trap">
+        <Card title="The 75% trap" className="order-first @2xl:order-none">
           <div className="flex gap-3 text-sm text-muted">
             <Info className="mt-0.5 shrink-0" size={20} aria-hidden />
             <p>If your salary is 75% or less of your total income, FBR taxes <b className="text-ink">all</b> of it at higher business rates. Enter a salary and some side income to see where you stand.</p>
           </div>
         </Card>
       ) : (
-        <section className={`self-start rounded-2xl border p-5 sm:p-7 ${r.trapTriggered ? "border-bad/40 bg-bad-bg" : "border-transparent bg-good-bg"}`}>
+        <section className={`order-first self-start @2xl:order-none rounded-2xl border p-5 sm:p-7 ${r.trapTriggered ? "border-bad/40 bg-bad-bg" : "border-transparent bg-good-bg"}`}>
           <div className="flex gap-3" role="status" aria-live="polite">
             {r.trapTriggered ? <AlertTriangle className="mt-0.5 shrink-0 text-bad" size={24} aria-hidden /> : <CheckCircle2 className="mt-0.5 shrink-0 text-brand" size={24} aria-hidden />}
             <div className="space-y-1.5 text-sm">
               {r.trapTriggered ? (
                 <>
-                  <p className="text-lg font-extrabold leading-snug tracking-tight text-bad">75% trap triggered: your salary is only {formatPercent(r.salaryRatio, 2)} of income (75% or less).</p>
-                  <p>Salary must stay above {formatPercent(SALARY_SHARE_THRESHOLD, 0)} to keep cheaper salaried rates. All your income is now taxed at business rates, which costs you <b className="num">{formatPKR(per(r.trapExtraTax))}</b> more per {unit}.</p>
-                  <p className="num font-semibold">Keep side income under {formatPKR(r.maxSafeSideIncome)} a year to stay safe.</p>
+                  <p className="num text-lg font-extrabold leading-snug tracking-tight text-bad">
+                    {r.trapExtraTax > 0 ? `Your side income is costing you ${formatPKR(per(r.trapExtraTax))} extra tax every ${unit}.` : "You are in the 75% trap, but it costs you nothing at this income."}
+                  </p>
+                  <p>Your salary must be more than {formatPercent(SALARY_SHARE_THRESHOLD, 0)} of your total income to get the lower tax rates. Yours is {r.salaryRatio === SALARY_SHARE_THRESHOLD ? "exactly 75%" : formatPercent(r.salaryRatio, 2)}.</p>
+                  <p className="num font-semibold">To stay safe, keep side income under {safeSide} a {unit}.</p>
                 </>
               ) : r.annualSalary === 0 ? (
                 <p>No salary entered, so all of your income is taxed at business rates. The 75% trap only applies when you also earn a salary.</p>
               ) : r.annualSideIncome > 0 ? (
                 <>
                   <p className="text-lg font-extrabold leading-snug tracking-tight">Safe: salary is {formatPercent(r.salaryRatio, 2)} of income, above the 75% line.</p>
-                  <p className="num">You can earn up to {formatPKR(r.maxSafeSideIncome)} a year on the side before the 75% trap.</p>
+                  <p className="num">You can earn up to {safeSide} a {unit} on the side before the 75% trap.</p>
                 </>
               ) : (
-                <p className="num">No side income. You can earn up to {formatPKR(r.maxSafeSideIncome)} a year on the side before the 75% trap.</p>
+                <p className="num">No side income. You can earn up to {safeSide} a {unit} on the side before the 75% trap.</p>
               )}
             </div>
           </div>
@@ -89,7 +92,7 @@ export default function SalaryTrapTab({ s, set }: Props) {
         </section>
       )}
 
-      <Disclosure title="Deductions and rebates (optional)" className="md:col-span-2" open={adjOpen} onOpenChange={setAdjOpen}
+      <Disclosure title="Deductions and rebates (optional)" className="@2xl:col-span-2" open={adjOpen} onOpenChange={setAdjOpen}
         hint={r.totalIncome > 0 && r.adjustmentSaving > 0 ? `Saving you ${formatPKR(r.adjustmentSaving)} a year` : "Zakat, donations, pension"}>
         <>
           <p className="mb-4 text-sm text-muted">Yearly amounts you paid. They change your tax and, because the 75% rule uses taxable income, can change your trap result too.</p>
@@ -113,7 +116,7 @@ export default function SalaryTrapTab({ s, set }: Props) {
         </>
       </Disclosure>
 
-      <Card title="Quick compare (salary only)" className="md:col-span-2">
+      <Card title="Quick compare (salary only)" className="@2xl:col-span-2">
         <div className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {quickCompare([50_000, 100_000, 200_000]).map((q) => (
             <div key={q.monthlySalary} className="py-4 first:pt-0 last:pb-0 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0">
@@ -126,7 +129,7 @@ export default function SalaryTrapTab({ s, set }: Props) {
         </div>
       </Card>
 
-      <Card title="If I get a raise…" className="md:col-span-2">
+      <Card title="If I get a raise…" className="@2xl:col-span-2">
         <div className="grid gap-5 sm:grid-cols-2 sm:items-center">
           <NumField label="Monthly raise" value={s.monthlyRaise} onChange={(v) => set({ monthlyRaise: v })} />
           <div className="text-sm">
@@ -144,7 +147,7 @@ export default function SalaryTrapTab({ s, set }: Props) {
         </div>
       </Card>
 
-      <Disclosure title="How we calculated this" hint="Show the slab steps" className="md:col-span-2" open={stepsOpen} onOpenChange={setStepsOpen}>
+      <Disclosure title="How we calculated this" hint="Show the slab steps" className="@2xl:col-span-2" open={stepsOpen} onOpenChange={setStepsOpen}>
         <>
           {r.rows.length === 0 ? <p className="text-sm text-muted">Nothing taxable yet.</p> : (
             <>

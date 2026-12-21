@@ -53,7 +53,7 @@ export function FreelanceTools({ s }: { s: AppState }) {
   };
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 @2xl:grid-cols-2">
       <Card title="Invoice helper">
         <div className="space-y-4">
           <NumField label="Invoice amount" value={invoice} onChange={setInvoice} hint="For a client who must deduct tax: a company, government body, or business with turnover of Rs 50 million or more" />
@@ -101,8 +101,8 @@ export function FreelanceTools({ s }: { s: AppState }) {
           </div>
         </div>
       </Card>
-      <Card title="Expense tracker" className="md:col-span-2">
-        <div className="grid gap-5 md:grid-cols-2 md:items-start">
+      <Card title="Expense tracker" className="@2xl:col-span-2">
+        <div className="grid gap-5 @2xl:grid-cols-2 @2xl:items-start">
           <div className="space-y-3">
             <p className="text-sm text-muted">Business costs lower the side or freelance income you are taxed on. Stored on this device only.</p>
             <div className="grid grid-cols-[1fr_auto] items-end gap-3 sm:grid-cols-[1fr_9rem_auto]">
@@ -155,7 +155,7 @@ export function SavingsTools({ s }: { s: AppState }) {
   const rem = calcRemittance(remit);
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 @2xl:grid-cols-2">
       <Card title="Profit on savings">
         <div className="space-y-4">
           <NumField label="Amount saved" value={deposit} onChange={setDeposit} />

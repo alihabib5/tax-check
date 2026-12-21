@@ -17,8 +17,8 @@ export default function ExtraToolsTab({ s, set }: Props) {
   const atGross = gross && !gross.coveredBySideIncome ? calcSalaryTrap(gross.grossMonthly, s.sideIncome, s.adj) : null;
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Card title="What gross salary should I ask for?" className="md:col-span-2">
+    <div className="grid gap-4 @2xl:grid-cols-2">
+      <Card title="What gross salary should I ask for?" className="@2xl:col-span-2">
         <div className="grid gap-5 sm:grid-cols-2 sm:items-start">
           <NumField label="Monthly take-home I want" value={s.targetTakeHome} onChange={(v) => set({ targetTakeHome: v })}
             hint="Works backwards from the money you want in your pocket. Uses the side income and deductions from the Salary tab." />
@@ -52,11 +52,18 @@ export default function ExtraToolsTab({ s, set }: Props) {
               : bonus.bonus === 0 ? <p className="text-muted">Enter a bonus to see what is left after tax.</p>
               : (
                 <>
-                  <p className="num text-lg">You keep <b className="font-extrabold text-brand">{formatPKR(bonus.kept)}</b> <span className="text-sm text-muted">of {formatPKR(bonus.bonus)}</span></p>
-                  {bonus.extraTax >= 0
-                    ? <p className="num">Extra tax: <b>{formatPKR(bonus.extraTax)}</b> ({formatPercent(bonus.effectiveRate, 1)} of the bonus)</p>
-                    : <p className="num">Your yearly tax actually falls by <b>{formatPKR(-bonus.extraTax)}</b>.</p>}
-                  {bonus.leavesTrap && <p className="mt-1 font-medium text-brand">This bonus lifts your salary above 75% of income, so you leave the trap.</p>}
+                  {bonus.extraTax >= 0 ? (
+                    <>
+                      <p className="num text-lg">You keep <b className="font-extrabold text-brand">{formatPKR(bonus.kept)}</b> <span className="text-sm text-muted">of {formatPKR(bonus.bonus)}</span></p>
+                      <p className="num">Extra tax: <b>{formatPKR(bonus.extraTax)}</b> ({formatPercent(bonus.effectiveRate, 1)} of the bonus)</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="num text-lg">You keep the full <b className="font-extrabold text-brand">{formatPKR(bonus.bonus)}</b></p>
+                      <p className="num">And your tax for the year goes <b>down by {formatPKR(-bonus.extraTax)}</b>.</p>
+                    </>
+                  )}
+                  {bonus.leavesTrap && <p className="mt-1 font-medium text-brand">Why: with this bonus, salary is more than 75% of your income, so you leave the trap.</p>}
                 </>
               )}
           </div>
@@ -73,10 +80,14 @@ export default function ExtraToolsTab({ s, set }: Props) {
                 {FISCAL_MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
               </select>
             </label>
+            <p className="mb-3 rounded-2xl bg-raised p-3.5 text-sm" role="status">
+              This is your payslip: only the tax your employer takes from your salary, {formatPKR(slip.withheldTotal)} over the year.
+              {slip.settledAtFiling > 0 && <> <b>Your side income tax, {formatPKR(slip.settledAtFiling)}, is not in this table.</b> You pay it when you file.</>}
+            </p>
             <div className="overflow-x-auto">
               <table className="num w-full text-right text-sm">
                 <thead className="text-xs text-muted">
-                  <tr><th className="py-1 text-left font-medium">Month</th><th className="font-medium">Tax</th><th className="font-medium">Take-home</th><th className="font-medium">Tax so far</th></tr>
+                  <tr><th className="py-1 text-left font-medium">Month</th><th className="font-medium">Employer tax</th><th className="font-medium">Paid to you</th><th className="font-medium">Tax so far</th></tr>
                 </thead>
                 <tbody className="divide-y divide-line">
                   {slip.rows.map((r, i) => (
@@ -87,10 +98,6 @@ export default function ExtraToolsTab({ s, set }: Props) {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-muted">
-              Your employer withholds {formatPKR(slip.withheldTotal)} over the year, spread evenly.
-              {slip.settledAtFiling > 0 && <> Tax on your side income, {formatPKR(slip.settledAtFiling)}, is paid when you file.</>}
-            </p>
           </>
         )}
       </Card>

@@ -17,7 +17,7 @@ export default function NonFilerLossTab({ s, set }: Props) {
   const maxExtra = Math.max(1, ...r.items.map((i) => i.extra));
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 @2xl:grid-cols-2">
       <Card title="Your yearly money moves">
         <div className="space-y-5">
           <NumField label="Cash withdrawn on days over Rs 50,000" value={n.cashWithdrawnOverLimit} onChange={(v) => up({ cashWithdrawnOverLimit: v })} hint="Yearly total from those days only" />
@@ -29,8 +29,9 @@ export default function NonFilerLossTab({ s, set }: Props) {
         </div>
       </Card>
 
-      <div className="space-y-4">
-        <section className={`rounded-2xl p-5 sm:p-7 ${s.filer ? "border border-line bg-surface" : "bg-bad-bg"}`}>
+      {/* one column: the answer goes above the long form once there is one */}
+      <div className="space-y-4 @max-2xl:contents">
+        <section className={`@max-2xl:order-first rounded-2xl p-5 sm:p-7 ${s.filer ? "border border-line bg-surface" : "bg-bad-bg"}`}>
           <h2 className="mb-3 text-lg font-extrabold tracking-tight">{s.filer ? "As a Filer you pay" : "As a Non-Filer you pay"}</h2>
           <p className={`display num text-[clamp(2.5rem,9vw,3.75rem)] ${s.filer ? "" : "text-bad"}`}><span className={s.filer ? "marked" : ""}>{formatPKR(s.filer ? r.filerTotal : r.nonFilerTotal)}</span></p>
           <p className={`mt-2 text-sm text-muted`}>in withholding taxes per year on these items</p>
